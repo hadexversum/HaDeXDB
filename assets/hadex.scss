@@ -1,0 +1,108 @@
+/*-- scss:defaults --*/
+
+// Shared palette from HaDeXGUI's HaDeX_theme.css.
+$hadex-ink: #25283d;
+$hadex-text: #515363;
+$hadex-paper: #fffefd;
+$hadex-lavender: #ccc2d6;
+$hadex-panel: #f5f2f7;
+$hadex-border: #d7cedf;
+$hadex-indigo: #485696;
+$hadex-indigo-dark: #3c477c;
+$hadex-link: #146c43;
+
+$body-bg: $hadex-paper;
+$body-color: $hadex-text;
+$headings-color: $hadex-ink;
+$headings-font-weight: 700;
+$font-family-sans-serif: Lato, system-ui, sans-serif;
+$font-family-monospace: "Fira Code", monospace;
+$font-size-base: 1.125rem;
+$primary: $hadex-indigo;
+$secondary: #605573;
+$link-color: $hadex-link;
+$link-hover-color: #104c31;
+$border-color: $hadex-border;
+$input-border-color: #b6a9c1;
+$input-focus-border-color: $hadex-indigo;
+$navbar-bg: $hadex-lavender;
+$navbar-fg: $hadex-ink;
+$navbar-hl: $hadex-indigo-dark;
+$footer-bg: $hadex-panel;
+$footer-fg: $hadex-text;
+$pagination-active-bg: $primary;
+$pagination-active-border-color: $primary;
+
+/*-- scss:rules --*/
+
+:root {
+  --hadex-ink: #{$hadex-ink};
+  --hadex-text: #{$hadex-text};
+  --hadex-paper: #{$hadex-paper};
+  --hadex-panel: #{$hadex-panel};
+  --hadex-border: #{$hadex-border};
+  --hadex-indigo: #{$hadex-indigo};
+  --hadex-indigo-dark: #{$hadex-indigo-dark};
+  --hadex-link: #{$hadex-link};
+  --hadex-input-border: #{$input-border-color};
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+  color: $hadex-ink;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible,
+.navbar .nav-link.active {
+  color: $hadex-indigo-dark;
+  text-decoration: underline;
+  text-underline-offset: .26em;
+}
+
+.navbar .nav-link.active {
+  font-weight: 700;
+}
+
+h2 {
+  border-bottom: 0;
+}
+
+pre {
+  color: $hadex-ink;
+  background: #f8f7f7;
+  border: 1px solid $hadex-border;
+  border-radius: .25rem;
+  padding: .5rem;
+}
+
+:focus-visible {
+  outline: 2px solid $hadex-indigo-dark;
+  outline-offset: 3px;
+}
+
+// Site-wide spacing is configured in _quarto.yml.
+#quarto-content.page-columns {
+  max-width: none;
+  grid-template-columns: var(--hadex-page-margin) minmax(0, 1fr) var(--hadex-page-margin);
+
+  > main.content {
+    grid-column: 2;
+    min-width: 0;
+  }
+  > #quarto-margin-sidebar:not(:has(*)) { display: none; }
+}
+
+@media (min-width: 992px) {
+  html:not(.lab-project-view) #quarto-content.page-columns:has(> #quarto-sidebar) {
+    grid-template-columns: var(--hadex-page-margin) var(--hadex-sidebar-width)
+      calc(2 * var(--hadex-page-margin)) minmax(0, 1fr) var(--hadex-page-margin);
+
+    > #quarto-sidebar {
+      grid-column: 2;
+      padding-inline: 0;
+      min-width: 0;
+    }
+    > main.content { grid-column: 4; }
+  }
+}

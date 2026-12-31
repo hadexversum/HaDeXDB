@@ -1,0 +1,82 @@
+---
+title: "Protein sequence"
+format:
+  html:
+    page-layout: article
+    toc: true
+    toc-location: left
+    toc-title: "On this page"
+    toc-depth: 2
+---
+
+<div id="app-status" role="status" class="alert alert-info">Loading sequence…</div>
+
+## Overview
+
+<div id="protein-head"></div>
+<div id="candidate-evidence" aria-live="polite"></div>
+
+## BLAST results
+
+<div id="blast-note"></div>
+
+```{r}
+source("R/tables.R")
+hadexdb_table(blast_columns, "blast", options = list(
+  order = list(), pageLength = 10, dom = "Bfrtip", autoWidth = FALSE,
+  language = list(emptyTable = "No BLAST hits recorded for this sequence.")
+))
+```
+
+
+## Reconstructed sequence {#amino-acid-sequence}
+
+<div id="sequence-view"></div>
+
+
+## Peptide coverage {#peptide-coverage}
+
+```{=html}
+<script defer src="assets/hamuro.js"></script>
+<p id="coverage-status" role="status">Loading peptide coverage…</p>
+<p id="coverage-error" role="status" hidden>Peptide coverage is unavailable for this sequence.</p>
+<div id="coverage-content" class="peptide-plot" hidden>
+  <dl class="sequence-stats">
+    <dt>Number of distinct peptides:</dt><dd id="coverage-count"></dd>
+    <dt>Maximum overlap:</dt><dd id="coverage-overlap" data-none="None" data-one="peptides at position" data-many="peptides at positions"></dd>
+  </dl>
+  <div class="coverage-scroll">
+    <div id="coverage-map" role="group" aria-label="Peptide spans by sequence position"
+         data-position="Position" data-one="peptide" data-many="peptides"></div>
+    <div class="coverage-axis-title">Residue position</div>
+  </div>
+  <p class="plot-readout" id="coverage-detail" aria-live="polite">Select a peptide to highlight it in the sequence and show its starting region in the Hamuro heatmap.</p>
+  <small>Calculated in your browser using retention tables from <a href="https://github.com/hadexversum/HaDeX2">HaDeX2</a>.</small>
+</div>
+```
+
+## Hamuro retention rates {#hamuro}
+
+```{=html}
+<p id="hamuro-status" role="status">Calculating retention rates…</p>
+<p id="hamuro-error" role="status" hidden>Retention rates are unavailable for this sequence.</p>
+<div id="hamuro-content" class="peptide-plot" hidden>
+  <p id="hamuro-warning" hidden>Peptides with unavailable rates due to nonstandard residues: <span id="hamuro-unsupported"></span>.</p>
+  <div class="hamuro-controls">
+    <button id="hamuro-prev" class="btn btn-outline-secondary btn-sm" aria-label="Previous region">←</button>
+    <select id="hamuro-region" aria-label="Residue range" data-label="Positions"></select>
+    <button id="hamuro-next" class="btn btn-outline-secondary btn-sm" aria-label="Next region">→</button>
+    <a id="hamuro-csv" class="btn btn-outline-primary btn-sm">Download all rates (CSV)</a>
+  </div>
+  <div class="hamuro-key"><span id="hamuro-rate">Retention rate</span> <span>0</span><i></i><span>0.3</span><i></i><span>1</span> <b></b> <span id="hamuro-missing">No rate</span></div>
+  <div id="hamuro-grid" tabindex="0" aria-label="Retention rates by sequence position" data-peptide="Peptide"></div>
+  <p id="hamuro-empty" hidden>No peptide covers this region.</p>
+  <p class="plot-readout" id="hamuro-value" aria-live="polite">Select a cell to see the peptide range, residue and retention rate.</p>
+  <small>Each row represents one peptide. Numbers show estimated retention rates. A dash indicates no rate.</small>
+  <small>Calculated in your browser using retention tables from <a href="https://github.com/hadexversum/splitteR">splitteR</a>.</small>
+</div>
+```
+
+## Original data source
+
+<div id="protein-source-info"></div>

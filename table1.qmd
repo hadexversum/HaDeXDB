@@ -1,0 +1,68 @@
+---
+title: "HDX Data Summaries"
+---
+
+<div id="app-status" class="alert alert-info" role="status">Loading HDX Data Summaries…</div>
+<div id="report-page" hidden>
+<div id="report-head"></div>
+<div id="report-view" hidden>
+<div id="summary-head"></div>
+<div class="registry-scroll report-values">
+
+```{r}
+source("R/tables.R")
+source("R/hdx_summary_values.R")
+source("R/hdx_summary_tables.R")
+records <- hdx_records()
+summary_data <- hdx_summary_data(records)
+fields <- names(summary_value_columns)
+values <- setNames(summary_data$rows[fields], unname(summary_value_columns))
+values$.key <- summary_data$rows$.key
+defs <- lapply(seq_along(fields), function(i) {
+  list(targets = i - 1L, className = paste0("field-", fields[i]))
+})
+hadexdb_table(values, "summary-values", buttons = FALSE,
+  details = list(exports = summary_data$exports),
+  options = list(dom = "t", ordering = FALSE, autoWidth = FALSE, deferRender = TRUE,
+    pageLength = max(table(values$.key)),
+    columnDefs = c(defs, list(list(targets = length(fields), visible = FALSE)))))
+```
+
+</div>
+<div id="summary-foot"></div>
+</div>
+<div id="table-list">
+<div class="registry-tools">
+<h2>HDX Data Summaries <span id="report-total" aria-live="polite"></span></h2>
+
+```{r}
+source("R/project_filter.R")
+project_filter(tables_only = TRUE)
+```
+
+<input type="search" id="report-search" aria-label="Search HDX Data Summaries" placeholder="Search summaries or conditions">
+</div>
+<div id="report-index">
+
+```{r}
+rows <- hdx_summary_rows(records = records)
+rows$.key <- rownames(rows)
+role <- function(name) which(vapply(rows, function(x) identical(attr(x, "role"), name),
+                                   logical(1), USE.NAMES = FALSE)) - 1L
+hadexdb_table(rows, "table1", buttons = FALSE,
+  details = list(source = source_columns),
+  options = list(
+  dom = "t", paging = FALSE, order = list(),
+  columnDefs = list(
+    list(targets = ncol(rows) - 1L, visible = FALSE),
+    list(targets = role("project"), className = "project-id"),
+    list(targets = role("open"), orderable = FALSE, className = "open-report"),
+    list(targets = c(role("link"), role("open")), render = DT::JS("HDX.summaryLink"))
+  ),
+  language = list(emptyTable = "No matching HDX Data Summaries.")
+))
+```
+
+</div>
+</div>
+</div>

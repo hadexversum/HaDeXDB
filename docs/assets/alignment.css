@@ -1,0 +1,40 @@
+#alignment-panel {min-width:0;margin:1.5rem 0}
+#alignment-tools,.alignment-key {display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap;font-size:.9rem}
+#alignment-tools input[type=number] {width:5.5rem;border:1px solid #bbb;border-radius:.3rem;padding:.2rem .4rem}
+#aligned-fasta {margin-left:auto}
+#alignment {margin:.8rem 0;border:1px solid #dddbe6;border-radius:.45rem;overflow:hidden}
+#alignment .msa-container {min-height:0;resize:none;isolation:isolate}
+#alignment .scroll-container {overflow:auto;max-height:410px;padding:0 0 .4rem}
+#alignment .sequence-length {margin:0;height:26px;background:#f4f3fa}
+#alignment .gene-name {margin:0!important;height:26px;line-height:26px;width:160px;background:#efedf6;color:#394574;border-radius:0;font:600 14px/26px Lato,sans-serif!important}
+#alignment .species-and-gene-names {z-index:1500;width:160px}
+#alignment .species-names {margin:0;font-style:normal}
+#alignment .species-name {opacity:1;pointer-events:auto;position:relative;max-width:160px!important;padding:0 4px;white-space:nowrap;background:#f3f2f7!important;font:14px/20px Lato,sans-serif!important}
+#alignment .species-name a {color:#394574!important;text-decoration:underline}
+#alignment .species-name:first-child {text-align:center;font-weight:bold;background:#e3e1ef!important}
+#alignment .species-name .hiding-button {text-decoration:none}
+#alignment .tooltiptext,#alignment .go-to-position {display:none}
+#alignment .sequence-container section div {font:600 14px/20px monospace!important;color:#25273a!important}
+#alignment .sequence-container .position-number {pointer-events:none;transform:translateX(-20%);background:transparent}
+#alignment .highlight-column {border:0!important;outline:2px solid #4d5592;outline-offset:-2px}
+#alignment .reset-button {margin:.35rem .7rem;padding:0;background:none;color:#354477;text-decoration:underline;font-size:.88rem}
+#alignment.differences .sequence:first-of-type div:not(.position-number) {background:#394574!important;color:white!important}
+#alignment.differences .same {background:#e5f4ed!important}
+#alignment.differences .changed,.alignment-key .changed {background:#ffc9bf!important}
+#alignment.differences .unknown,.alignment-key .unknown {background:#fff0aa!important}
+#alignment.differences .extra,.alignment-key .extra {background:#c9e6ff!important}
+.alignment-key .gap {background:#edeef1}
+.alignment-key span {padding:.1rem .45rem;border-radius:.2rem}
+#alignment-panel:has(#difference-mode:not(:checked)) .alignment-key {display:none}
+#alignment-readout {font-size:.92rem;font-weight:bold;margin-bottom:.5rem}
+/* The upstream modification track is empty here and reserves one extra row. */
+#alignment .highlighter-container {display:none}
+#alignment .annotation-sequence {left:160px}
+#alignment .sequence-length span {position:absolute;transform:translateX(-50%);font:12px/21px monospace;color:#545f78}
+#alignment .sequence-length span::after {content:"";display:block;width:1px;height:5px;margin:auto;background:#74798e}
+#alignment .sequence-container .position-number {background:#394574;color:white!important;border-radius:3px;padding-inline:3px}
+#alignment .sequence {background:#edeef1}
+#alignment-tools > p,.alignment-key > p {display:contents}
+#alignment .sequence-container section div {font-weight:500!important}
+#alignment .sequence-container .position-number {transform:translateX(calc(10px - 50%))}
+#alignment .sequence-container .position-number.highlight-column {outline:0}

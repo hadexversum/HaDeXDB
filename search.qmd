@@ -1,0 +1,45 @@
+---
+title: "Search HDX Data Summaries"
+---
+
+Search HDX Data Summaries across projects. Combine parameter-specific conditions to find projects whose extracted records satisfy all conditions.
+
+<div id="app-status" class="alert alert-info" role="status">Loading search data…</div>
+
+<div class="search-panel">
+<label class="search-label" for="global-query">Search reported values and project details</label>
+<input id="global-query" type="search" placeholder="For example: Tris, technical, maximally labeled" autocomplete="off">
+<div class="filter-panel search-filters">
+<label>Principal investigator<select id="pi-filter"><option value="">All PIs</option></select></label>
+</div>
+<div class="condition-heading"><strong>Parameter-specific conditions</strong><button id="add-condition" class="btn btn-sm btn-outline-primary" type="button">Add condition</button></div>
+<div id="conditions"></div>
+<p class="caption-note">All conditions must match within the <strong>same project</strong>. They may describe different experiments or source columns.</p>
+<div class="search-actions"><button id="run-search" class="btn btn-primary" type="button">Search HDX Data Summaries</button><button id="reset-filters" class="btn btn-outline-secondary" type="button">Reset</button><button id="copy-search" class="btn btn-outline-secondary" type="button">Copy search link</button></div>
+</div>
+
+<div class="results-toolbar"><p id="search-summary" class="result-summary" aria-live="polite"></p><label>Show results as<select id="result-view"><option value="projects">Projects</option><option value="entries">Extracted entries</option></select></label></div>
+
+<div id="project-results">
+
+```{r}
+source("R/tables.R")
+hadexdb_table(search_project_columns, "search-projects",
+               options = list(dom = "Blrtip", pageLength = 25),
+               details = list(evidence = evidence_columns))
+```
+
+</div>
+
+<div id="entry-results" class="entry-results-initial">
+
+```{r}
+hadexdb_table(search_entry_columns, "search-entries",
+               options = list(dom = "Blrtip", pageLength = 25))
+```
+
+</div>
+
+::: {.caption-note}
+Text searches do not convert units or interpret numerical ranges. Export CSV includes all filtered rows in the selected results table.
+:::

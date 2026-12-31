@@ -1,0 +1,24 @@
+---
+title: "Proteins"
+---
+
+<div id="project-context" class="project-context"></div>
+<div id="app-status" class="alert alert-info" role="status">Loading proteins…</div>
+
+Each row represents one UniProt accession. Select a protein to explore its assigned sequences across PRIDE projects. The organism comes from the UniProt entry reported by BLAST.
+
+<div class="file-controls">
+<select id="accession-project" aria-label="Filter proteins by PRIDE project"></select>
+<select id="accession-organism" aria-label="Filter by UniProt organism"></select>
+<select id="accession-confidence" aria-label="Filter by sequence confidence"><option value="">All confidence levels</option><option value="full">Full match</option></select>
+<button type="button" id="reset-filters">Reset filters</button>
+</div>
+
+```{r}
+source("R/tables.R")
+hadexdb_table(protein_columns, "proteins", options = list(order = list(list(1, "asc"))))
+```
+
+::: {.caption-note}
+Counts include all projects and sequences assigned to each accession. [Sequences](sequences.qmd) also lists unresolved ties and records without hits. [How assignments work](about.qmd#protein-sequences)
+:::

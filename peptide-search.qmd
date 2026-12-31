@@ -1,0 +1,37 @@
+---
+title: "Search peptide sequences"
+---
+
+Find a peptide in the source tables used for reconstruction or locate it in a protein sequence. A protein sequence match alone does not establish that the peptide was measured.
+
+<div id="app-status" class="alert alert-info" role="status">Loading peptide index…</div>
+
+```{=html}
+<form id="peptide-form" class="search-panel">
+  <label for="peptide-query"><strong>Amino acid sequence</strong></label>
+  <div class="peptide-query-row">
+    <input id="peptide-query" class="form-control" type="text" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="VETISPGDGRTFPKRGQTC" aria-describedby="peptide-hint">
+    <button class="btn btn-primary" type="submit" id="peptide-submit" disabled>Search</button>
+    <button class="btn btn-outline-secondary" type="reset">Reset</button>
+  </div>
+  <small id="peptide-hint">Use one-letter amino acid codes. Spaces and case are ignored. Matches cannot cross unresolved X positions.</small>
+  <fieldset class="peptide-options">
+    <legend class="visually-hidden">Include matches in</legend>
+    <label><input type="checkbox" value="exact" checked> Exact peptide</label>
+    <label><input type="checkbox" value="contained" checked> Within a longer peptide</label>
+    <label><input type="checkbox" value="reconstructed" checked> Reconstructed sequences</label>
+    <label><input type="checkbox" value="deposited" checked> Deposited sequences</label>
+  </fieldset>
+</form>
+<p id="peptide-summary" role="status" class="result-summary"></p>
+```
+
+```{r}
+source("R/tables.R")
+hadexdb_table(peptide_columns, "peptides", options = list(
+  dom = "Brtlip", pageLength = 25, order = list(), deferRender = TRUE,
+  language = list(emptyTable = "No matches to display.")
+))
+```
+
+Positions use the original sequence numbering, starting at 1. Each matching peptide and each occurrence in a protein sequence has its own row. Select **View** to inspect the matching region.

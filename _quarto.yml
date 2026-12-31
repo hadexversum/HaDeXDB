@@ -1,0 +1,99 @@
+project:
+  type: website
+  output-dir: docs
+  pre-render:
+    - python3 scripts/prepare_data.py
+    - Rscript setup/peptide_index.R
+  render:
+    - index.qmd
+    - laboratories.qmd
+    - project.qmd
+    - sequences.qmd
+    - sequence.qmd
+    - proteins.qmd
+    - protein.qmd
+    - files.qmd
+    - worksheets.qmd
+    - table1.qmd
+    - data-tables.qmd
+    - search.qmd
+    - peptide-search.qmd
+    - about.qmd
+  resources:
+    - data/projects.json
+    - data/proteins.json
+    - data/peptides.json
+    - data/alignments.json
+    - data/hamuro_tables.json
+    - data/files.json
+    - data/manifest.json
+    - data/hdx.json
+    - assets/**
+
+website:
+  title: HaDeXDB
+  search: false
+  navbar:
+    title: false
+    logo: assets/HaDeXDB.png
+    logo-alt: HaDeXDB
+    left:
+      - href: index.qmd
+        text: Projects
+      - href: laboratories.qmd
+        text: Laboratories
+      - text: Standardized Data Formats
+        menu:
+          - href: table1.qmd
+            text: HDX Data Summaries
+          - href: data-tables.qmd
+            text: HDX Data Tables
+      - text: Proteins
+        menu:
+          - href: proteins.qmd
+            text: Putative proteins
+          - href: sequences.qmd
+            text: Reconstructed sequences
+      - text: Files
+        menu:
+          - href: files.qmd
+            text: File format classification
+          - href: worksheets.qmd
+            text: File content curation
+      - text: Search
+        icon: search
+        menu:
+          - href: search.qmd
+            text: Search HDX Data Summaries
+          - href: peptide-search.qmd
+            text: Search peptide sequences
+    right:
+      - href: about.qmd
+        text: About
+  page-footer:
+    left: HaDeXDB - Project files and extracted HDX Data Summaries
+    right:
+      - href: about.qmd
+        text: Data & methods
+
+format:
+  html:
+    theme: assets/hadex.scss
+    css: [assets/style.css, assets/HaDeX_theme.css]
+    toc: false
+    page-layout: full
+    include-in-header:
+      text: |
+        <style>
+          :root {
+            --hadex-page-margin: 12px;
+            --hadex-sidebar-width: 220px;
+          }
+        </style>
+        <script src="assets/search-core.js" defer></script>
+        <script src="assets/proteins.js" defer></script>
+        <script src="assets/app.js" defer></script>
+execute:
+  echo: false
+  warning: false
+  message: false

@@ -1,0 +1,31 @@
+---
+title: "Protein sequences"
+---
+
+<div id="project-context" class="project-context"></div>
+<div id="app-status" class="alert alert-info" role="status">Loading sequences…</div>
+
+Each row represents one sequence from a PRIDE project. Select a sequence to inspect the original file and all BLAST candidates, or a putative protein to see its associated sequences.
+
+<div class="file-controls" id="protein-filters">
+<select id="protein-project" aria-label="PRIDE project"></select>
+<input type="search" id="protein-query" placeholder="Sequence ID, protein or file" aria-label="Search records, candidates and files">
+<select id="protein-organism" aria-label="Assigned UniProt organism"></select>
+<select id="protein-source" aria-label="Sequence origin"><option value="">All origins</option><option>Reconstructed</option><option>Deposited</option></select>
+<select id="protein-assignment" aria-label="Protein assignment"><option value="">All assignments</option><option>Single accession</option><option>Taxonomy tie-break</option><option>Ambiguous</option><option>No BLAST hit</option><option>Via deposited sequence</option></select>
+<select id="protein-confidence" aria-label="Confidence level"><option value="">All confidence levels</option></select>
+<select id="protein-text" aria-label="Text match"><option value="">Any text evidence</option><option value="Yes">Text match</option><option value="No">No text match</option></select>
+<button type="button" id="reset-filters">Reset filters</button>
+</div>
+
+```{r}
+source("R/tables.R")
+hadexdb_table(sequence_columns, "sequences", options = list(
+  dom = "Blrtip", order = list(), pageLength = 10,
+  language = list(emptyTable = "No sequences match these filters.")
+))
+```
+
+::: {.caption-note}
+Search includes all BLAST candidates. Confidence reflects PRIDE taxonomy and text evidence for the assigned accession. Agreement is the best sequence agreement, including tied hits. [How assignments work](about.qmd#protein-sequences)
+:::

@@ -1,0 +1,8 @@
+---
+title: "Project overview"
+---
+
+<div id="app-status" class="alert alert-info" role="status">Loading project…</div>
+<div id="project-context" class="project-context"></div>
+<div id="project-overview"></div>
+<div id="record-provenance"></div>

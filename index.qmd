@@ -1,0 +1,18 @@
+---
+title: "Main registry of HDX-MS projects"
+---
+
+<div id="app-status" class="alert alert-info" role="status">Loading project data…</div>
+
+```{r}
+source("R/project_registry.R")
+registry_filters()
+```
+
+::: {#main-registry}
+```{r}
+project_registry()
+```
+:::
+
+

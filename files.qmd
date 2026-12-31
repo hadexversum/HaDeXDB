@@ -1,0 +1,41 @@
+---
+title: "File analysis"
+---
+
+<div id="project-context" class="project-context"></div>
+<div id="app-status" class="alert alert-info" role="status">Loading file inventory…</div>
+
+<div class="file-toolbar">
+<div role="group" aria-label="File selection" class="file-scope">
+<button type="button" id="all-files" aria-pressed="true">All files</button>
+<button type="button" id="linked-files" aria-pressed="false">With HDX Data Summaries</button>
+</div>
+<span id="file-summary" role="status"></span>
+<div id="file-actions"></div>
+</div>
+<div class="file-controls">
+
+```{r}
+source("R/project_filter.R")
+project_filter(tables_only = FALSE)
+```
+
+<input type="search" id="filename-query" aria-label="Search filenames" placeholder="Search filenames">
+<select id="classification-filter" aria-label="File classification"><option value="">All extension classifications</option></select>
+<select id="extension-filter" aria-label="Extension"><option value="">All extensions</option></select>
+<button id="reset-filters" type="button">Reset filters</button>
+</div>
+
+```{r}
+source("R/tables.R")
+hadexdb_table(file_columns, "files", options = list(
+  dom = "Brtlip", pageLength = 25, order = list(),
+  language = list(emptyTable = "No files match these filters.")
+))
+```
+
+
+
+::: {.caption-note}
+Manual classification applies to the whole file when recorded. For workbooks, see worksheet analysis for individual classifications. To find compressed raw data, select Vendor-Specific Raw Instrument Data and filter by archive extension, such as zip or rar. Select a count to see the HDX Data Summaries in that file. Matches use exact filenames or a unique match ignoring whitespace. Open the PRIDE project to access deposited files.
+:::

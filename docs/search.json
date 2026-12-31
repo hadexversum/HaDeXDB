@@ -1,0 +1,219 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About & data",
+    "section": "",
+    "text": "HaDeXDB connects HDX-MS projects in PRIDE with their laboratories, experimental conditions, peptide measurements and putative protein assignments."
+  },
+  {
+    "objectID": "about.html#data-downloads",
+    "href": "about.html#data-downloads",
+    "title": "About & data",
+    "section": "Data downloads",
+    "text": "Data downloads\n\n\n\n\n\nFile\nContents\n\n\n\n\nprojects.json\nProject metadata and derived counts, keyed by PRIDE ID\n\n\nfiles.json\nAnnotated file lists, keyed by PRIDE ID\n\n\nHDX Data Summaries and values (JSON)\nHDX Data Summaries, conditions, reported values and source cells\n\n\nProtein sequences and BLAST hits (JSON)\nSequences, source records, candidate hits and project description evidence\n\n\nmanifest.json\nCounts, parameter vocabulary, input filenames, and input SHA-256 checksums"
+  },
+  {
+    "objectID": "about.html#reading-the-data",
+    "href": "about.html#reading-the-data",
+    "title": "About & data",
+    "section": "Reading the data",
+    "text": "Reading the data\nEach project appears once in the project summary. Each project uses the curated lab head and affiliation from data/annotated_labs.csv. The project overview retains the original metadata for comparison. Each filename counts once per PRIDE project. Files are classified from their names. For compressed vendor raw data, the classification describes the raw data and the extension identifies the archive format. For example, sample.raw.zip appears under Vendor-Specific Raw Instrument Data with extension zip.\nHDX Data Summary values retain their extracted text, units, and placeholder tokens. NA, N/A, blank values, and - are excluded by the Has reported value search rule, but remain visible in the entry-level data. A parameter being extracted does not establish that its value is complete or correct.\nCondition names use the candidate heading when available and the default experiment name otherwise. The RDS supplies no review flags.\nProjects without extracted records are labeled accordingly. This resource does not classify them as lacking an HDX Data Summary. Extraction counts are not counts of independent experiments or reporting-completeness scores."
+  },
+  {
+    "objectID": "about.html#search-behavior",
+    "href": "about.html#search-behavior",
+    "title": "About & data",
+    "section": "Search behavior",
+    "text": "Search behavior\nWorksheet analysis lists named worksheets from the manual inventory. Unknown means reviewed but unidentified. Unreviewed workbooks have no known sheet count. File-level reviews remain in file analysis. Extracted HDX Data Summaries are counted independently.\nThe main search covers project accessions, titles, PI and laboratory annotations, original parameter labels, standardized labels, candidate headings, filenames, worksheet names, and extracted values. Multiple text terms must occur in the searchable content of an entry together with its project metadata.\nParameter-specific conditions use the supplied broad parameter classes and are combined with AND at project level. Each condition can be supported by a different entry. A project may therefore satisfy conditions reported for different experiments.\nContains and Equals match extracted value text without case sensitivity. Has reported value excludes placeholder tokens. Parameter extracted checks for an extraction entry even if its value is a placeholder. Numerical comparisons and unit conversion are not applied."
+  },
+  {
+    "objectID": "about.html#source-provenance-and-access",
+    "href": "about.html#source-provenance-and-access",
+    "title": "About & data",
+    "section": "Source provenance and access",
+    "text": "Source provenance and access\nEach HDX Data Summary identifies the source filename, worksheet or CSV and original cell positions recorded in the RDS. Select the filename to download the source file from the PRIDE FTP archive. Inventory filenames can differ in spaces and underscores. Cell addresses use A1 notation."
+  },
+  {
+    "objectID": "about.html#website-architecture",
+    "href": "about.html#website-architecture",
+    "title": "About & data",
+    "section": "Website architecture",
+    "text": "Website architecture\nQuarto renders R DT htmlwidgets using Bootstrap 5 styling. JavaScript loads the JSON files, populates tables, filters projects, and resolves project-specific URLs. The rendered website is static and requires an HTTP server rather than opening files with file://. Build and update instructions are included in the project README."
+  },
+  {
+    "objectID": "about.html#hdx-data-tables",
+    "href": "about.html#hdx-data-tables",
+    "title": "About & data",
+    "section": "HDX Data Tables",
+    "text": "HDX Data Tables\nThe HDX Data Tables catalog lists 1,167 putative sources of peptide-level HDX-MS measurements across 160 projects. HDX Data Summaries describe experimental conditions and reporting parameters.\nWe count each reviewed worksheet or standalone file once if its manual classification in file_descriptions.rds is Uptake, Custom uptake, Recommended HDX Data Table, HDExaminer or HDX Workbench. A workbook can contribute several tables. Multiple proteins, time points or repeated measurements in one worksheet still count as one table.\nInclusion reflects the content review. Some tables have no reconstructed sequence or coverage map. Select a filename to open the original file in the PRIDE archive."
+  },
+  {
+    "objectID": "about.html#hdx-data-summary-index",
+    "href": "about.html#hdx-data-summary-index",
+    "title": "About & data",
+    "section": "HDX Data Summary index",
+    "text": "HDX Data Summary index\nEach RDS experiment or condition has its own page and CSV export. The catalogue lists the source file and worksheet separately. A dash in the Sheet column indicates a CSV file. Summary counts refer to these individual records.\nEach page preserves the original row order, labels, HDX categories and values for one condition. When a workbook cell spans multiple conditions, the extraction repeats its value at each applicable position. Cell addresses refer to those positions in the RDS."
+  },
+  {
+    "objectID": "about.html#protein-sequences",
+    "href": "about.html#protein-sequences",
+    "title": "About & data",
+    "section": "Protein sequences",
+    "text": "Protein sequences\nSequences lists deposited sequences and reconstructions supported by at least two distinct peptides from identified_proteins.rds. Repeated measurements of the same peptide sequence at the same start and end positions count once. Agreement is the fraction of known query residues matched. We use the accession with the highest agreement when it is unique. If several accessions tie, we assign one only when exactly one has a taxonomy ID listed by PRIDE. Text evidence is shown separately and never breaks a tie.\nProteins groups these putative assignments by UniProt accession across projects. Its organism comes from the BLAST record. Unresolved ties and sequences without hits remain available under Sequences. A unique assignment alone does not establish identity.\nHDX Workbench reports can supply both a deposited sequence and a separate reconstruction from peptide positions. Reports in the same project with identical peptide sets share one reconstruction. When every peptide matches the deposited sequence at its reported coordinates, the reconstruction links to that sequence for identification and confidence. Ambiguous assignments remain ambiguous. BLAST scores are shown only on the deposited record.\n\nConfidence level\nThe registry counts Reconstructed sequences individually and excludes deposited sequences from that column. Fully matched proteins counts each UniProt accession once per project if at least one reconstructed or deposited sequence has a Full match.\nConfidence describes support for a sequence’s assigned accession in PRIDE metadata. Full match means both checks passed. Sequence agreement is reported separately and may be below 100%.\n\n\n\n\n\n\n\n\nConfidence level\nExact PRIDE taxonomy ID match\nMention in project description\n\n\n\n\nFull match\nYes\nYes\n\n\nPartial match (organism)\nYes\nNo\n\n\nPartial match (text)\nNo\nYes\n\n\nBLAST only\nNo\nNo\n\n\n\nAmbiguous means the best candidates remain tied. Unidentified means no BLAST hit was retained. Neither status has an assigned accession.\nThe sequence viewer marks X as unresolved. The resolved percentage counts non-X positions in the supplied sequence. BLAST coverage, identity and agreement are separate values reported in the RDS. Copy and FASTA download preserve all positions.\n\n\nPeptide coverage\nFor each reconstruction, the coverage map and Hamuro heatmap share the same source file, worksheet, protein group and distinct peptide records. HaDeX2 places overlapping peptides on separate rows. Maximum overlap counts how many distinct peptides cover the same residue at the most densely covered position. Selecting a bar sets the heatmap to the region containing the peptide start.\n\n\nHamuro retention rates\nOn reconstructed sequence pages, each heatmap row represents a distinct peptide defined by its sequence and start and end positions. The browser calculates retention rates for the selected reconstruction using the three lookup tables from splitteR. It follows get_peptide_hrates() for the second, internal and last residues. The first residue and prolines have no rate. Peptides with nonstandard residues remain unscored. These estimates depend on position within a peptide, so overlapping peptides can show different rates at the same protein position. They describe predicted retention rather than measured deuterium uptake.\nGray cells indicate the first residue, proline, or a peptide containing a nonstandard residue. Blank cells lie outside the peptide. The CSV includes all peptide positions, with missing rates left empty."
+  },
+  {
+    "objectID": "data-tables.html",
+    "href": "data-tables.html",
+    "title": "HDX Data Tables",
+    "section": "",
+    "text": "Loading HDX Data Tables…\n\nEach row identifies a worksheet or standalone file annotated as containing peptide-level HDX-MS data. Select a filename to open the original PRIDE file. How tables are counted\n\n\n\n\n\nLoading projects…\n\n\nSort by\n\nPRIDE ID ↑\nPRIDE ID ↓\nMost tables\nFewest tables\n\n\n\n\n\n\n \n\n\nManual classification\n\n\n\n\n\n\nReset filters"
+  },
+  {
+    "objectID": "worksheets.html",
+    "href": "worksheets.html",
+    "title": "File content analysis",
+    "section": "",
+    "text": "Loading file content…\n\n\n\n\n\n\n\n\n\nLoading projects…\n\n\nSort by\n\nPRIDE ID ↑\nPRIDE ID ↓\nMost summaries\nFewest summaries\n\n\n\n\n\n\n \n\n\nManual classification\n\n\n\n\n\nAll review statusesReviewedUnreviewed Reset filters\n\n\n\n\n\n\n\n\nEach row represents one named worksheet. Select any combination of manual classifications. A worksheet matches if it has any selected classification. Workbooks without recorded sheet names appear only in file analysis."
+  },
+  {
+    "objectID": "protein.html#associated-sequences",
+    "href": "protein.html#associated-sequences",
+    "title": "Protein",
+    "section": "Associated sequences",
+    "text": "Associated sequences\nSelect a sequence to see its source, BLAST results and evidence in the project description."
+  },
+  {
+    "objectID": "sequence.html",
+    "href": "sequence.html",
+    "title": "Protein sequence",
+    "section": "",
+    "text": "Loading sequence…"
+  },
+  {
+    "objectID": "sequence.html#overview",
+    "href": "sequence.html#overview",
+    "title": "Protein sequence",
+    "section": "Overview",
+    "text": "Overview"
+  },
+  {
+    "objectID": "sequence.html#blast-results",
+    "href": "sequence.html#blast-results",
+    "title": "Protein sequence",
+    "section": "BLAST results",
+    "text": "BLAST results"
+  },
+  {
+    "objectID": "sequence.html#amino-acid-sequence",
+    "href": "sequence.html#amino-acid-sequence",
+    "title": "Protein sequence",
+    "section": "Reconstructed sequence",
+    "text": "Reconstructed sequence"
+  },
+  {
+    "objectID": "sequence.html#peptide-coverage",
+    "href": "sequence.html#peptide-coverage",
+    "title": "Protein sequence",
+    "section": "Peptide coverage",
+    "text": "Peptide coverage\n\nLoading peptide coverage…\nPeptide coverage is unavailable for this sequence.\n\n  \n    Number of distinct peptides:\n    Maximum overlap:\n  \n  \n    \n    Residue position\n  \n  Select a peptide to highlight it in the sequence and show its starting region in the Hamuro heatmap.\n  Calculated in your browser using retention tables from HaDeX2."
+  },
+  {
+    "objectID": "sequence.html#hamuro",
+    "href": "sequence.html#hamuro",
+    "title": "Protein sequence",
+    "section": "Hamuro retention rates",
+    "text": "Hamuro retention rates\nCalculating retention rates…\nRetention rates are unavailable for this sequence.\n\n  Peptides with unavailable rates due to nonstandard residues: .\n  \n    ←\n    \n    →\n    Download all rates (CSV)\n  \n  Retention rate 00.31  No rate\n  \n  No peptide covers this region.\n  Select a cell to see the peptide range, residue and retention rate.\n  Each row represents one peptide. Numbers show estimated retention rates. A dash indicates no rate.\n  Calculated in your browser using retention tables from splitteR."
+  },
+  {
+    "objectID": "sequence.html#original-data-source",
+    "href": "sequence.html#original-data-source",
+    "title": "Protein sequence",
+    "section": "Original data source",
+    "text": "Original data source"
+  },
+  {
+    "objectID": "project.html",
+    "href": "project.html",
+    "title": "Project overview",
+    "section": "",
+    "text": "Loading project…"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Main registry of HDX-MS projects",
+    "section": "",
+    "text": "Loading project data…\n\n\n\n\n\n\nFilter by HDX Data Summaries\n\nNo filter\nAt least one summary\nNo summaries\n\n\nDate filters\nReset filters\n\n\n\nSubmission date\n\nFrom\n\n\n\nTo\n\n\n\n\nPRIDE publication date\n\nFrom\n\n\n\nTo"
+  },
+  {
+    "objectID": "laboratories.html",
+    "href": "laboratories.html",
+    "title": "Laboratories",
+    "section": "",
+    "text": "Loading laboratories…"
+  },
+  {
+    "objectID": "sequences.html",
+    "href": "sequences.html",
+    "title": "Protein sequences",
+    "section": "",
+    "text": "Loading sequences…\n\nEach row represents one sequence from a PRIDE project. Select a sequence to inspect the original file and all BLAST candidates, or a putative protein to see its associated sequences.\n\n   All originsReconstructedDeposited All assignmentsSingle accessionTaxonomy tie-breakAmbiguousNo BLAST hitVia deposited sequence All confidence levels Any text evidenceText matchNo text match Reset filters\n\n\n\n\n\n\n\n\nSearch includes all BLAST candidates. Confidence reflects PRIDE taxonomy and text evidence for the assigned accession. Agreement is the best sequence agreement, including tied hits. How assignments work"
+  },
+  {
+    "objectID": "proteins.html",
+    "href": "proteins.html",
+    "title": "Proteins",
+    "section": "",
+    "text": "Loading proteins…\n\nEach row represents one UniProt accession. Select a protein to explore its assigned sequences across PRIDE projects. The organism comes from the UniProt entry reported by BLAST.\n\n  All confidence levelsFull match Reset filters\n\n\n\n\n\n\n\n\nCounts include all projects and sequences assigned to each accession. Sequences also lists unresolved ties and records without hits. How assignments work"
+  },
+  {
+    "objectID": "files.html",
+    "href": "files.html",
+    "title": "File analysis",
+    "section": "",
+    "text": "Loading file inventory…\n\n\n\n\nAll files\n\n\nWith HDX Data Summaries\n\n\n\n\n\n\n\n\n\n\n\n\nLoading projects…\n\n\nSort by\n\nPRIDE ID ↑\nPRIDE ID ↓\nMost summaries\nFewest summaries\n\n\n\n\n\n\n All extension classifications All extensions Reset filters\n\n\n\n\n\n\n\n\nManual classification applies to the whole file when recorded. For workbooks, see worksheet analysis for individual classifications. To find compressed raw data, select Vendor-Specific Raw Instrument Data and filter by archive extension, such as zip or rar. Select a count to see the HDX Data Summaries in that file. Matches use exact filenames or a unique match ignoring whitespace. Open the PRIDE project to access deposited files."
+  },
+  {
+    "objectID": "table1.html",
+    "href": "table1.html",
+    "title": "HDX Data Summaries",
+    "section": "",
+    "text": "Loading HDX Data Summaries…\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHDX Data Summaries \n\n\n\n\n\nLoading projects…\n\n\nSort by\n\nPRIDE ID ↑\nPRIDE ID ↓\nMost summaries\nFewest summaries"
+  },
+  {
+    "objectID": "search.html",
+    "href": "search.html",
+    "title": "Search HDX Data Summaries",
+    "section": "",
+    "text": "Search HDX Data Summaries across projects. Combine parameter-specific conditions to find projects whose extracted records satisfy all conditions.\n\nLoading search data…\n\n\nSearch reported values and project details \n\nPrincipal investigatorAll PIs\n\n\nParameter-specific conditionsAdd condition\n\n\n\n\n\nAll conditions must match within the same project. They may describe different experiments or source columns.\n\n\n\nSearch HDX Data Summaries\n\n\nReset\n\n\nCopy search link\n\n\n\n\n\n\nShow results asProjectsExtracted entries\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nText searches do not convert units or interpret numerical ranges. Export CSV includes all filtered rows in the selected results table."
+  },
+  {
+    "objectID": "peptide-search.html",
+    "href": "peptide-search.html",
+    "title": "Search peptide sequences",
+    "section": "",
+    "text": "Find a peptide in the source tables used for reconstruction or locate it in a protein sequence. A protein sequence match alone does not establish that the peptide was measured.\n\nLoading peptide index…\n\n\n  Amino acid sequence\n  \n    \n    Search\n    Reset\n  \n  Use one-letter amino acid codes. Spaces and case are ignored. Matches cannot cross unresolved X positions.\n  \n    Include matches in\n     Exact peptide\n     Within a longer peptide\n     Reconstructed sequences\n     Deposited sequences\n  \n\n\n\n\n\n\n\n\nPositions use the original sequence numbering, starting at 1. Each matching peptide and each occurrence in a protein sequence has its own row. Select View to inspect the matching region."
+  },
+  {
+    "objectID": "laboratories.html#laboratory-table",
+    "href": "laboratories.html#laboratory-table",
+    "title": "Laboratories",
+    "section": "Table",
+    "text": "Table\n\nSelect a lab head to view their PRIDE projects."
+  },
+  {
+    "objectID": "laboratories.html#hdx-ms-landscape",
+    "href": "laboratories.html#hdx-ms-landscape",
+    "title": "Laboratories",
+    "section": "HDX-MS landscape",
+    "text": "HDX-MS landscape\nExplore 130 laboratories. Select a number to zoom in or a green dot to see a laboratory’s projects.\n\n\n\n\n\n\n\nWorld map by Natural Earth."
+  },
+  {
+    "objectID": "about.html#database-statistics",
+    "href": "about.html#database-statistics",
+    "title": "About & data",
+    "section": "Database statistics",
+    "text": "Database statistics\n\n\n370PRIDE projects\n\n\n130Laboratories\n\n\n22,481Deposited files\n\n\n1,167HDX Data Tables\n\n\n471HDX Data Summaries\n\n\n223Putative proteins\n\n\n364Reconstructed sequences\n\n\n21,565Distinct peptide sequences\n\n\n\nProjects and laboratories\nThe project registry covers 130 laboratories in 20 countries, based on their affiliations. The file inventory includes 1,579 annotated worksheets.\nProjects by PRIDE release year\n\n\n\n  \n    2016\n    \n      \n    \n    1\n  \n  \n    2017\n    \n      \n    \n    0\n  \n  \n    2018\n    \n      \n    \n    3\n  \n  \n    2019\n    \n      \n    \n    9\n  \n  \n    2020\n    \n      \n    \n    25\n  \n  \n    2021\n    \n      \n    \n    29\n  \n  \n    2022\n    \n      \n    \n    46\n  \n  \n    2023\n    \n      \n    \n    54\n  \n  \n    2024\n    \n      \n    \n    59\n  \n  \n    2025\n    \n      \n    \n    110\n  \n  \n    2026\n    \n      \n    \n    34\n  \n\n\n\nEach project counts once in the year PRIDE made it public. The latest year may be incomplete.\n\n\nStandardized HDX-MS data\n\n\nProjects by data availability\n\n\n\nAvailable data\nProjects\n\n\n\n\nHDX Data Summaries\n79\n\n\nHDX Data Tables\n160\n\n\nBoth\n71\n\n\n\nThe first two counts include projects with both data types. The summaries contain 4,942 extracted parameter entries, including placeholders.\n\n\nHDX Data Tables by format\n\n\n\n  \n    Uptake\n    \n      \n    \n    540\n  \n  \n    HDExaminer\n    \n      \n    \n    491\n  \n  \n    Custom uptake\n    \n      \n    \n    95\n  \n  \n    HDX Workbench\n    \n      \n    \n    31\n  \n  \n    Recommended HDX Data Table\n    \n      \n    \n    10\n  \n\n\n\nEach candidate worksheet or standalone file counts once.\n\n\n\n\nProtein and sequence identification\nOf the 223 putative proteins, 54 have at least one full match. Each UniProt accession counts once across all projects.\nThe 507 sequence records come from 164 projects and include 420 alignments to UniProt reference sequences.\nIdentification confidence by sequence source\nEach bar shows the distribution of confidence levels within one sequence source. The table counts sequence records, so several records can represent the same protein.\n\n\n\n\n  \n    \n      Reconstructed\n       (\n      364\n      )\n    \n    \n      \n      \n      \n      \n      \n      \n    \n  \n  \n    \n      Deposited\n       (\n      143\n      )\n    \n    \n      \n      \n      \n      \n      \n      \n    \n  \n  \n    \n\n\n\nConfidence level\nReconstructed\nDeposited\nTotal\n\n\n\n\n Full match\n95\n19\n114\n\n\n Partial match (organism)\n127\n95\n222\n\n\n Partial match (text)\n16\n4\n20\n\n\n BLAST only\n52\n12\n64\n\n\n Ambiguous\n64\n11\n75\n\n\n Unidentified\n10\n2\n12\n\n\n\nTotal\n364\n143\n507\n\n\n\n\n\n  \n\n\n\n\n\n\nPeptide-level data\nPeptide search covers 21,565 distinct peptide sequences across 110 projects. The same sequence can occur at different positions or in multiple reconstructions.\n\n\n\nPeptide data\nCount\n\n\n\n\nPeptide records across reconstructions\n31,864\n\n\nPeptide coverage maps\n364\n\n\nHamuro retention heatmaps\n364"
+  }
+]

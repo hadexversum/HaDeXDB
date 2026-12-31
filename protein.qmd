@@ -1,0 +1,37 @@
+---
+title: "Protein"
+---
+
+```{=html}
+<link rel="stylesheet" href="assets/msabrowser/style.css">
+<link rel="stylesheet" href="assets/alignment.css">
+<script defer src="assets/msabrowser/msabrowser.js"></script>
+<script defer src="assets/alignment.js"></script>
+```
+
+<div id="app-status" class="alert alert-info" role="status">Loading protein…</div>
+<div id="accession-head" class="study-header"></div>
+
+<div id="alignment-panel" hidden>
+<h2>Alignment to UniProt</h2>
+<p id="alignment-info"></p>
+<div id="alignment-tools">
+<label>UniProt position <input id="reference-position" type="number" min="1" value="1"></label>
+<button type="button" class="btn btn-sm btn-outline-primary" id="jump-position">Go</button>
+<label><input type="checkbox" id="difference-mode" checked> Highlight differences</label>
+<a id="aligned-fasta" class="btn btn-sm btn-outline-primary">Download aligned FASTA</a>
+</div>
+<div id="alignment"></div>
+<div id="alignment-readout" role="status"></div>
+<p class="alignment-key"><span class="changed">Substitution</span> <span class="extra">Insertion</span> <span class="unknown">X (unresolved)</span> <span class="gap">Gap or unaligned region</span></p>
+<p class="caption-note">Each sequence was aligned independently to the reference. Terminal X residues were excluded. Select a residue to inspect its position, or a row label to open its record. Viewer by <a href="https://github.com/thekaplanlab/msabrowser">MSABrowser.js</a>.</p>
+</div>
+
+## Associated sequences
+
+Select a sequence to see its source, BLAST results and evidence in the project description.
+
+```{r}
+source("R/tables.R")
+hadexdb_table(associated_columns, "associated", options = list(order = list()))
+```

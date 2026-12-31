@@ -1,0 +1,190 @@
+---
+title: "About & data"
+format:
+  html:
+    page-layout: article
+    toc: true
+    toc-location: left
+    toc-title: "On this page"
+    toc-depth: 3
+---
+
+HaDeXDB connects HDX-MS projects in PRIDE with their laboratories, experimental conditions, peptide measurements and putative protein assignments.
+
+## Database statistics
+
+```{r}
+source("R/database_statistics.R")
+stats <- database_statistics()
+stat_count <- function(key) stat_number(stats$counts[[key]])
+```
+
+<div class="stats-grid" aria-label="Dataset summary">
+<div class="stat-card"><span>`r stat_count("projects")`</span><span>PRIDE projects</span></div>
+<div class="stat-card"><span>`r stat_count("laboratories")`</span><span>Laboratories</span></div>
+<div class="stat-card"><span>`r stat_count("file_entries")`</span><span>Deposited files</span></div>
+<div class="stat-card"><span>`r stat_count("data_tables")`</span><span>HDX Data Tables</span></div>
+<div class="stat-card"><span>`r stat_count("reports")`</span><span>HDX Data Summaries</span></div>
+<div class="stat-card"><span>`r stat_count("proteins")`</span><span>Putative proteins</span></div>
+<div class="stat-card"><span>`r stat_count("reconstructed")`</span><span>Reconstructed sequences</span></div>
+<div class="stat-card"><span>`r stat_count("distinct_peptides")`</span><span>Distinct peptide sequences</span></div>
+</div>
+
+### Projects and laboratories
+
+The [project registry](index.qmd) covers `r stat_count("laboratories")` [laboratories](laboratories.qmd) in `r stat_count("countries")` countries, based on their affiliations. The file inventory includes `r stat_count("worksheets")` annotated worksheets.
+
+**Projects by PRIDE release year**
+
+```{r}
+chart_html(stat_bars(stats$releases, annual = TRUE))
+```
+
+Each project counts once in the year PRIDE made it public. The latest year may be incomplete.
+
+### Standardized HDX-MS data
+
+:::: {.stat-pair}
+::: {.stat-panel}
+**Projects by data availability**
+
+| Available data | Projects |
+|:---|---:|
+| [HDX Data Summaries](table1.qmd) | `r stat_count("projects_with_table1")` |
+| [HDX Data Tables](data-tables.qmd) | `r stat_count("projects_with_data_tables")` |
+| Both | `r stat_count("both")` |
+
+The first two counts include projects with both data types. The summaries contain `r stat_count("table1_entries")` extracted parameter entries, including placeholders.
+:::
+
+::: {.stat-panel}
+**HDX Data Tables by format**
+
+```{r}
+chart_html(stat_bars(stats$formats))
+```
+
+Each candidate worksheet or standalone file counts once.
+:::
+::::
+
+### Protein and sequence identification
+
+Of the `r stat_count("proteins")` [putative proteins](proteins.qmd), **`r stat_count("full_matches")`** have at least one full match. Each UniProt accession counts once across all projects.
+
+The `r stat_count("sequences")` [sequence records](sequences.qmd) come from `r stat_count("sequence_projects")` projects and include `r stat_count("alignments")` alignments to UniProt reference sequences.
+
+**Identification confidence by sequence source**
+
+Each bar shows the distribution of [confidence levels](#confidence-level) within one sequence source. The table counts sequence records, so several records can represent the same protein.
+
+```{r}
+chart_html(confidence_chart(stats$confidence))
+```
+
+### Peptide-level data
+
+[Peptide search](peptide-search.qmd) covers **`r stat_count("distinct_peptides")` distinct peptide sequences** across `r stat_count("reconstruction_projects")` projects. The same sequence can occur at different positions or in multiple reconstructions.
+
+| Peptide data | Count |
+|:---|---:|
+| Peptide records across reconstructions | `r stat_count("peptide_records")` |
+| [Peptide coverage maps](#peptide-coverage) | `r stat_count("maps")` |
+| [Hamuro retention heatmaps](#hamuro-retention-rates) | `r stat_count("maps")` |
+
+## Data downloads
+
+```{r}
+source("R/columns.R")
+downloads <- data.frame(
+  file = c("[projects.json](data/projects.json)",
+           "[files.json](data/files.json)",
+           "[HDX Data Summaries and values (JSON)](data/hdx.json)",
+           "[Protein sequences and BLAST hits (JSON)](data/proteins.json)",
+           "[manifest.json](data/manifest.json)"),
+  contents = c("Project metadata and derived counts, keyed by PRIDE ID",
+               "Annotated file lists, keyed by PRIDE ID",
+               "HDX Data Summaries, conditions, reported values and source cells",
+               "Sequences, source records, candidate hits and project description evidence",
+               "Counts, parameter vocabulary, input filenames, and input SHA-256 checksums")
+)
+knitr::kable(downloads[names(download_columns)], col.names = unname(download_columns), format = "pipe")
+```
+
+## Reading the data
+
+Each project appears once in the project summary. Each project uses the curated lab head and affiliation from `data/annotated_labs.csv`. The project overview retains the original metadata for comparison. Each filename counts once per PRIDE project. Files are classified from their names. For compressed vendor raw data, the classification describes the raw data and the extension identifies the archive format. For example, `sample.raw.zip` appears under Vendor-Specific Raw Instrument Data with extension `zip`.
+
+HDX Data Summary values retain their extracted text, units, and placeholder tokens. `NA`, `N/A`, blank values, and `-` are excluded by the **Has reported value** search rule, but remain visible in the entry-level data. A parameter being extracted does not establish that its value is complete or correct.
+
+Condition names use the candidate heading when available and the default experiment name otherwise. The RDS supplies no review flags.
+
+Projects without extracted records are labeled accordingly. This resource does not classify them as lacking an HDX Data Summary. Extraction counts are not counts of independent experiments or reporting-completeness scores.
+
+## Search behavior
+
+Worksheet analysis lists named worksheets from the manual inventory. Unknown means reviewed but unidentified. Unreviewed workbooks have no known sheet count. File-level reviews remain in file analysis. Extracted HDX Data Summaries are counted independently.
+
+The main search covers project accessions, titles, PI and laboratory annotations, original parameter labels, standardized labels, candidate headings, filenames, worksheet names, and extracted values. Multiple text terms must occur in the searchable content of an entry together with its project metadata.
+
+Parameter-specific conditions use the supplied broad parameter classes and are combined with AND at project level. Each condition can be supported by a different entry. A project may therefore satisfy conditions reported for different experiments.
+
+**Contains** and **Equals** match extracted value text without case sensitivity. **Has reported value** excludes placeholder tokens. **Parameter extracted** checks for an extraction entry even if its value is a placeholder. Numerical comparisons and unit conversion are not applied.
+
+## Source provenance and access
+
+Each HDX Data Summary identifies the source filename, worksheet or CSV and original cell positions recorded in the RDS. Select the filename to download the source file from the PRIDE FTP archive. Inventory filenames can differ in spaces and underscores. Cell addresses use A1 notation.
+
+## Website architecture
+
+Quarto renders R `DT` htmlwidgets using Bootstrap 5 styling. JavaScript loads the JSON files, populates tables, filters projects, and resolves project-specific URLs. The rendered website is static and requires an HTTP server rather than opening files with `file://`. Build and update instructions are included in the project README.
+
+## HDX Data Tables {#hdx-data-tables}
+
+The [HDX Data Tables catalog](data-tables.qmd) lists `r stat_count("data_tables")` putative sources of peptide-level HDX-MS measurements across `r stat_count("projects_with_data_tables")` projects. HDX Data Summaries describe experimental conditions and reporting parameters.
+
+We count each reviewed worksheet or standalone file once if its manual classification in `file_descriptions.rds` is Uptake, Custom uptake, Recommended HDX Data Table, HDExaminer or HDX Workbench. A workbook can contribute several tables. Multiple proteins, time points or repeated measurements in one worksheet still count as one table.
+
+Inclusion reflects the content review. Some tables have no reconstructed sequence or coverage map. Select a filename to open the original file in the PRIDE archive.
+
+## HDX Data Summary index
+
+Each RDS experiment or condition has its own page and CSV export. The catalogue lists the source file and worksheet separately. A dash in the Sheet column indicates a CSV file. Summary counts refer to these individual records.
+
+Each page preserves the original row order, labels, HDX categories and values for one condition. When a workbook cell spans multiple conditions, the extraction repeats its value at each applicable position. Cell addresses refer to those positions in the RDS.
+
+
+## Protein sequences
+
+[Sequences](sequences.qmd) lists deposited sequences and reconstructions supported by at least two distinct peptides from `identified_proteins.rds`. Repeated measurements of the same peptide sequence at the same start and end positions count once. Agreement is the fraction of known query residues matched. We use the accession with the highest agreement when it is unique. If several accessions tie, we assign one only when exactly one has a taxonomy ID listed by PRIDE. Text evidence is shown separately and never breaks a tie.
+
+[Proteins](proteins.qmd) groups these putative assignments by UniProt accession across projects. Its organism comes from the BLAST record. Unresolved ties and sequences without hits remain available under Sequences. A unique assignment alone does not establish identity.
+
+HDX Workbench reports can supply both a deposited sequence and a separate reconstruction from peptide positions. Reports in the same project with identical peptide sets share one reconstruction. When every peptide matches the deposited sequence at its reported coordinates, the reconstruction links to that sequence for identification and confidence. Ambiguous assignments remain ambiguous. BLAST scores are shown only on the deposited record.
+
+### Confidence level
+
+The registry counts **Reconstructed sequences** individually and excludes deposited sequences from that column. **Fully matched proteins** counts each UniProt accession once per project if at least one reconstructed or deposited sequence has a Full match.
+
+Confidence describes support for a sequence’s assigned accession in PRIDE metadata. **Full match** means both checks passed. Sequence agreement is reported separately and may be below 100%.
+
+| Confidence level | Exact PRIDE taxonomy ID match | Mention in project description |
+|---|---|---|
+| Full match | Yes | Yes |
+| Partial match (organism) | Yes | No |
+| Partial match (text) | No | Yes |
+| BLAST only | No | No |
+
+**Ambiguous** means the best candidates remain tied. **Unidentified** means no BLAST hit was retained. Neither status has an assigned accession.
+
+The sequence viewer marks X as unresolved. The resolved percentage counts non-X positions in the supplied sequence. BLAST coverage, identity and agreement are separate values reported in the RDS. Copy and FASTA download preserve all positions.
+
+### Peptide coverage
+
+For each reconstruction, the coverage map and Hamuro heatmap share the same source file, worksheet, protein group and distinct peptide records. HaDeX2 places overlapping peptides on separate rows. Maximum overlap counts how many distinct peptides cover the same residue at the most densely covered position. Selecting a bar sets the heatmap to the region containing the peptide start.
+
+### Hamuro retention rates
+
+On reconstructed sequence pages, each heatmap row represents a distinct peptide defined by its sequence and start and end positions. The browser calculates retention rates for the selected reconstruction using the three lookup tables from [splitteR](https://github.com/hadexversum/splitteR). It follows `get_peptide_hrates()` for the second, internal and last residues. The first residue and prolines have no rate. Peptides with nonstandard residues remain unscored. These estimates depend on position within a peptide, so overlapping peptides can show different rates at the same protein position. They describe predicted retention rather than measured deuterium uptake.
+
+Gray cells indicate the first residue, proline, or a peptide containing a nonstandard residue. Blank cells lie outside the peptide. The CSV includes all peptide positions, with missing rates left empty.

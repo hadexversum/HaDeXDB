@@ -1,0 +1,33 @@
+---
+title: "HDX Data Tables"
+---
+
+<div id="project-context" class="project-context"></div>
+<div id="app-status" class="alert alert-info" role="status">Loading HDX Data Tables…</div>
+
+Each row identifies a worksheet or standalone file annotated as containing peptide-level HDX-MS data. Select a filename to open the original PRIDE file. [How tables are counted](about.qmd#hdx-data-tables)
+
+
+<div class="file-controls">
+
+```{r}
+source("R/project_filter.R")
+project_filter(data_tables = TRUE)
+```
+
+<input type="search" id="filename-query" aria-label="Search filenames" placeholder="Search filenames">
+<input type="search" id="sheet-query" aria-label="Search worksheet names" placeholder="Search worksheet names">
+<details id="manual-filter">
+<summary>Manual classification</summary>
+<div id="manual-options"></div>
+</details>
+<button id="reset-filters" type="button">Reset filters</button>
+</div>
+
+```{r}
+source("R/tables.R")
+hadexdb_table(worksheet_columns, "data-tables", options = list(
+  dom = "Brtlip", pageLength = 25, order = list(),
+  language = list(emptyTable = "No HDX Data Tables match these filters.")
+))
+```

@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.554">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>HaDeXDB - About &amp; data</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+  :root {
+    --hadex-page-margin: 12px;
+    --hadex-sidebar-width: 220px;
+  }
+</style>
+<script src="assets/search-core.js" defer=""></script>
+<script src="assets/proteins.js" defer=""></script>
+<script src="assets/app.js" defer=""></script>
+
+
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/HaDeX_theme.css">
+</head>
+
+<body class="floating nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/HaDeXDB.png" alt="HaDeXDB" class="navbar-logo">
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./laboratories.html"> 
+<span class="menu-text">Laboratories</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-standardized-data-formats" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Standardized Data Formats</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-standardized-data-formats">    
+        <li>
+    <a class="dropdown-item" href="./table1.html">
+ <span class="dropdown-text">HDX Data Summaries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./data-tables.html">
+ <span class="dropdown-text">HDX Data Tables</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-proteins" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Proteins</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-proteins">    
+        <li>
+    <a class="dropdown-item" href="./proteins.html">
+ <span class="dropdown-text">Putative proteins</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./sequences.html">
+ <span class="dropdown-text">Reconstructed sequences</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-files" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Files</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-files">    
+        <li>
+    <a class="dropdown-item" href="./files.html">
+ <span class="dropdown-text">File format classification</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./worksheets.html">
+ <span class="dropdown-text">File content curation</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-search" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-search" role="img">
+</i> 
+ <span class="menu-text">Search</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-search">    
+        <li>
+    <a class="dropdown-item" href="./search.html">
+ <span class="dropdown-text">Search HDX Data Summaries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./peptide-search.html">
+ <span class="dropdown-text">Search peptide sequences</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./about.html" aria-current="page"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+          <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#database-statistics" id="toc-database-statistics" class="nav-link active" data-scroll-target="#database-statistics">Database statistics</a>
+  <ul class="collapse">
+  <li><a href="#projects-and-laboratories" id="toc-projects-and-laboratories" class="nav-link" data-scroll-target="#projects-and-laboratories">Projects and laboratories</a></li>
+  <li><a href="#standardized-hdx-ms-data" id="toc-standardized-hdx-ms-data" class="nav-link" data-scroll-target="#standardized-hdx-ms-data">Standardized HDX-MS data</a></li>
+  <li><a href="#protein-and-sequence-identification" id="toc-protein-and-sequence-identification" class="nav-link" data-scroll-target="#protein-and-sequence-identification">Protein and sequence identification</a></li>
+  <li><a href="#peptide-level-data" id="toc-peptide-level-data" class="nav-link" data-scroll-target="#peptide-level-data">Peptide-level data</a></li>
+  </ul></li>
+  <li><a href="#data-downloads" id="toc-data-downloads" class="nav-link" data-scroll-target="#data-downloads">Data downloads</a></li>
+  <li><a href="#reading-the-data" id="toc-reading-the-data" class="nav-link" data-scroll-target="#reading-the-data">Reading the data</a></li>
+  <li><a href="#search-behavior" id="toc-search-behavior" class="nav-link" data-scroll-target="#search-behavior">Search behavior</a></li>
+  <li><a href="#source-provenance-and-access" id="toc-source-provenance-and-access" class="nav-link" data-scroll-target="#source-provenance-and-access">Source provenance and access</a></li>
+  <li><a href="#website-architecture" id="toc-website-architecture" class="nav-link" data-scroll-target="#website-architecture">Website architecture</a></li>
+  <li><a href="#hdx-data-tables" id="toc-hdx-data-tables" class="nav-link" data-scroll-target="#hdx-data-tables">HDX Data Tables</a></li>
+  <li><a href="#hdx-data-summary-index" id="toc-hdx-data-summary-index" class="nav-link" data-scroll-target="#hdx-data-summary-index">HDX Data Summary index</a></li>
+  <li><a href="#protein-sequences" id="toc-protein-sequences" class="nav-link" data-scroll-target="#protein-sequences">Protein sequences</a>
+  <ul class="collapse">
+  <li><a href="#confidence-level" id="toc-confidence-level" class="nav-link" data-scroll-target="#confidence-level">Confidence level</a></li>
+  <li><a href="#peptide-coverage" id="toc-peptide-coverage" class="nav-link" data-scroll-target="#peptide-coverage">Peptide coverage</a></li>
+  <li><a href="#hamuro-retention-rates" id="toc-hamuro-retention-rates" class="nav-link" data-scroll-target="#hamuro-retention-rates">Hamuro retention rates</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">About &amp; data</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>HaDeXDB connects HDX-MS projects in PRIDE with their laboratories, experimental conditions, peptide measurements and putative protein assignments.</p>
+<section id="database-statistics" class="level2">
+<h2 class="anchored" data-anchor-id="database-statistics">Database statistics</h2>
+<div class="stats-grid" aria-label="Dataset summary">
+<div class="stat-card">
+<span>370</span><span>PRIDE projects</span>
+</div>
+<div class="stat-card">
+<span>130</span><span>Laboratories</span>
+</div>
+<div class="stat-card">
+<span>22,481</span><span>Deposited files</span>
+</div>
+<div class="stat-card">
+<span>1,167</span><span>HDX Data Tables</span>
+</div>
+<div class="stat-card">
+<span>471</span><span>HDX Data Summaries</span>
+</div>
+<div class="stat-card">
+<span>223</span><span>Putative proteins</span>
+</div>
+<div class="stat-card">
+<span>364</span><span>Reconstructed sequences</span>
+</div>
+<div class="stat-card">
+<span>21,565</span><span>Distinct peptide sequences</span>
+</div>
+</div>
+<section id="projects-and-laboratories" class="level3">
+<h3 class="anchored" data-anchor-id="projects-and-laboratories">Projects and laboratories</h3>
+<p>The <a href="./index.html">project registry</a> covers 130 <a href="./laboratories.html">laboratories</a> in 20 countries, based on their affiliations. The file inventory includes 1,579 annotated worksheets.</p>
+<p><strong>Projects by PRIDE release year</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="release-chart">
+  <div>
+    <span>2016</span>
+    <div>
+      <i style="height:0.9091%"></i>
+    </div>
+    <strong>1</strong>
+  </div>
+  <div>
+    <span>2017</span>
+    <div>
+      <i style="height:0.0000%"></i>
+    </div>
+    <strong>0</strong>
+  </div>
+  <div>
+    <span>2018</span>
+    <div>
+      <i style="height:2.7273%"></i>
+    </div>
+    <strong>3</strong>
+  </div>
+  <div>
+    <span>2019</span>
+    <div>
+      <i style="height:8.1818%"></i>
+    </div>
+    <strong>9</strong>
+  </div>
+  <div>
+    <span>2020</span>
+    <div>
+      <i style="height:22.7273%"></i>
+    </div>
+    <strong>25</strong>
+  </div>
+  <div>
+    <span>2021</span>
+    <div>
+      <i style="height:26.3636%"></i>
+    </div>
+    <strong>29</strong>
+  </div>
+  <div>
+    <span>2022</span>
+    <div>
+      <i style="height:41.8182%"></i>
+    </div>
+    <strong>46</strong>
+  </div>
+  <div>
+    <span>2023</span>
+    <div>
+      <i style="height:49.0909%"></i>
+    </div>
+    <strong>54</strong>
+  </div>
+  <div>
+    <span>2024</span>
+    <div>
+      <i style="height:53.6364%"></i>
+    </div>
+    <strong>59</strong>
+  </div>
+  <div>
+    <span>2025</span>
+    <div>
+      <i style="height:100.0000%"></i>
+    </div>
+    <strong>110</strong>
+  </div>
+  <div>
+    <span>2026</span>
+    <div>
+      <i style="height:30.9091%"></i>
+    </div>
+    <strong>34</strong>
+  </div>
+</div>
+</div>
+</div>
+<p>Each project counts once in the year PRIDE made it public. The latest year may be incomplete.</p>
+</section>
+<section id="standardized-hdx-ms-data" class="level3">
+<h3 class="anchored" data-anchor-id="standardized-hdx-ms-data">Standardized HDX-MS data</h3>
+<div class="stat-pair">
+<div class="stat-panel">
+<p><strong>Projects by data availability</strong></p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Available data</th>
+<th style="text-align: right;">Projects</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./table1.html">HDX Data Summaries</a></td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./data-tables.html">HDX Data Tables</a></td>
+<td style="text-align: right;">160</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Both</td>
+<td style="text-align: right;">71</td>
+</tr>
+</tbody>
+</table>
+<p>The first two counts include projects with both data types. The summaries contain 4,942 extracted parameter entries, including placeholders.</p>
+</div>
+<div class="stat-panel">
+<p><strong>HDX Data Tables by format</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="format-chart">
+  <div>
+    <span>Uptake</span>
+    <div>
+      <i style="width:100.0000%"></i>
+    </div>
+    <strong>540</strong>
+  </div>
+  <div>
+    <span>HDExaminer</span>
+    <div>
+      <i style="width:90.9259%"></i>
+    </div>
+    <strong>491</strong>
+  </div>
+  <div>
+    <span>Custom uptake</span>
+    <div>
+      <i style="width:17.5926%"></i>
+    </div>
+    <strong>95</strong>
+  </div>
+  <div>
+    <span>HDX Workbench</span>
+    <div>
+      <i style="width:5.7407%"></i>
+    </div>
+    <strong>31</strong>
+  </div>
+  <div>
+    <span>Recommended HDX Data Table</span>
+    <div>
+      <i style="width:1.8519%"></i>
+    </div>
+    <strong>10</strong>
+  </div>
+</div>
+</div>
+</div>
+<p>Each candidate worksheet or standalone file counts once.</p>
+</div>
+</div>
+</section>
+<section id="protein-and-sequence-identification" class="level3">
+<h3 class="anchored" data-anchor-id="protein-and-sequence-identification">Protein and sequence identification</h3>
+<p>Of the 223 <a href="./proteins.html">putative proteins</a>, <strong>54</strong> have at least one full match. Each UniProt accession counts once across all projects.</p>
+<p>The 507 <a href="./sequences.html">sequence records</a> come from 164 projects and include 420 alignments to UniProt reference sequences.</p>
+<p><strong>Identification confidence by sequence source</strong></p>
+<p>Each bar shows the distribution of <a href="#confidence-level">confidence levels</a> within one sequence source. The table counts sequence records, so several records can represent the same protein.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<div class="confidence-chart">
+  <div class="confidence-bar">
+    <strong>
+      Reconstructed
+       (
+      364
+      )
+    </strong>
+    <div>
+      <span title="Full match: 95" style="background:#087658;width:26.0989%"></span>
+      <span title="Partial match (organism): 127" style="background:#485696;width:34.8901%"></span>
+      <span title="Partial match (text): 16" style="background:#8b74b4;width:4.3956%"></span>
+      <span title="BLAST only: 52" style="background:#d18b38;width:14.2857%"></span>
+      <span title="Ambiguous: 64" style="background:#697789;width:17.5824%"></span>
+      <span title="Unidentified: 10" style="background:#c5cbd6;width:2.7473%"></span>
+    </div>
+  </div>
+  <div class="confidence-bar">
+    <strong>
+      Deposited
+       (
+      143
+      )
+    </strong>
+    <div>
+      <span title="Full match: 19" style="background:#087658;width:13.2867%"></span>
+      <span title="Partial match (organism): 95" style="background:#485696;width:66.4336%"></span>
+      <span title="Partial match (text): 4" style="background:#8b74b4;width:2.7972%"></span>
+      <span title="BLAST only: 12" style="background:#d18b38;width:8.3916%"></span>
+      <span title="Ambiguous: 11" style="background:#697789;width:7.6923%"></span>
+      <span title="Unidentified: 2" style="background:#c5cbd6;width:1.3986%"></span>
+    </div>
+  </div>
+  <div class="table-responsive">
+    
+<table class="table table-sm table-striped small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Confidence level</th>
+<th data-quarto-table-cell-role="th" scope="col">Reconstructed</th>
+<th data-quarto-table-cell-role="th" scope="col">Deposited</th>
+<th data-quarto-table-cell-role="th" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row"><em></em> Full match</td>
+<td>95</td>
+<td>19</td>
+<td>114</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row"><em></em> Partial match (organism)</td>
+<td>127</td>
+<td>95</td>
+<td>222</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row"><em></em> Partial match (text)</td>
+<td>16</td>
+<td>4</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row"><em></em> BLAST only</td>
+<td>52</td>
+<td>12</td>
+<td>64</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row"><em></em> Ambiguous</td>
+<td>64</td>
+<td>11</td>
+<td>75</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row"><em></em> Unidentified</td>
+<td>10</td>
+<td>2</td>
+<td>12</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">Total</td>
+<td>364</td>
+<td>143</td>
+<td>507</td>
+</tr>
+</tfoot>
+
+</table>
+
+  </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="peptide-level-data" class="level3">
+<h3 class="anchored" data-anchor-id="peptide-level-data">Peptide-level data</h3>
+<p><a href="./peptide-search.html">Peptide search</a> covers <strong>21,565 distinct peptide sequences</strong> across 110 projects. The same sequence can occur at different positions or in multiple reconstructions.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Peptide data</th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Peptide records across reconstructions</td>
+<td style="text-align: right;">31,864</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#peptide-coverage">Peptide coverage maps</a></td>
+<td style="text-align: right;">364</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#hamuro-retention-rates">Hamuro retention heatmaps</a></td>
+<td style="text-align: right;">364</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="data-downloads" class="level2">
+<h2 class="anchored" data-anchor-id="data-downloads">Data downloads</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="data/projects.json">projects.json</a></td>
+<td style="text-align: left;">Project metadata and derived counts, keyed by PRIDE ID</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="data/files.json">files.json</a></td>
+<td style="text-align: left;">Annotated file lists, keyed by PRIDE ID</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="data/hdx.json">HDX Data Summaries and values (JSON)</a></td>
+<td style="text-align: left;">HDX Data Summaries, conditions, reported values and source cells</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="data/proteins.json">Protein sequences and BLAST hits (JSON)</a></td>
+<td style="text-align: left;">Sequences, source records, candidate hits and project description evidence</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="data/manifest.json">manifest.json</a></td>
+<td style="text-align: left;">Counts, parameter vocabulary, input filenames, and input SHA-256 checksums</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="reading-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="reading-the-data">Reading the data</h2>
+<p>Each project appears once in the project summary. Each project uses the curated lab head and affiliation from <code>data/annotated_labs.csv</code>. The project overview retains the original metadata for comparison. Each filename counts once per PRIDE project. Files are classified from their names. For compressed vendor raw data, the classification describes the raw data and the extension identifies the archive format. For example, <code>sample.raw.zip</code> appears under Vendor-Specific Raw Instrument Data with extension <code>zip</code>.</p>
+<p>HDX Data Summary values retain their extracted text, units, and placeholder tokens. <code>NA</code>, <code>N/A</code>, blank values, and <code>-</code> are excluded by the <strong>Has reported value</strong> search rule, but remain visible in the entry-level data. A parameter being extracted does not establish that its value is complete or correct.</p>
+<p>Condition names use the candidate heading when available and the default experiment name otherwise. The RDS supplies no review flags.</p>
+<p>Projects without extracted records are labeled accordingly. This resource does not classify them as lacking an HDX Data Summary. Extraction counts are not counts of independent experiments or reporting-completeness scores.</p>
+</section>
+<section id="search-behavior" class="level2">
+<h2 class="anchored" data-anchor-id="search-behavior">Search behavior</h2>
+<p>Worksheet analysis lists named worksheets from the manual inventory. Unknown means reviewed but unidentified. Unreviewed workbooks have no known sheet count. File-level reviews remain in file analysis. Extracted HDX Data Summaries are counted independently.</p>
+<p>The main search covers project accessions, titles, PI and laboratory annotations, original parameter labels, standardized labels, candidate headings, filenames, worksheet names, and extracted values. Multiple text terms must occur in the searchable content of an entry together with its project metadata.</p>
+<p>Parameter-specific conditions use the supplied broad parameter classes and are combined with AND at project level. Each condition can be supported by a different entry. A project may therefore satisfy conditions reported for different experiments.</p>
+<p><strong>Contains</strong> and <strong>Equals</strong> match extracted value text without case sensitivity. <strong>Has reported value</strong> excludes placeholder tokens. <strong>Parameter extracted</strong> checks for an extraction entry even if its value is a placeholder. Numerical comparisons and unit conversion are not applied.</p>
+</section>
+<section id="source-provenance-and-access" class="level2">
+<h2 class="anchored" data-anchor-id="source-provenance-and-access">Source provenance and access</h2>
+<p>Each HDX Data Summary identifies the source filename, worksheet or CSV and original cell positions recorded in the RDS. Select the filename to download the source file from the PRIDE FTP archive. Inventory filenames can differ in spaces and underscores. Cell addresses use A1 notation.</p>
+</section>
+<section id="website-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="website-architecture">Website architecture</h2>
+<p>Quarto renders R <code>DT</code> htmlwidgets using Bootstrap 5 styling. JavaScript loads the JSON files, populates tables, filters projects, and resolves project-specific URLs. The rendered website is static and requires an HTTP server rather than opening files with <code>file://</code>. Build and update instructions are included in the project README.</p>
+</section>
+<section id="hdx-data-tables" class="level2">
+<h2 class="anchored" data-anchor-id="hdx-data-tables">HDX Data Tables</h2>
+<p>The <a href="./data-tables.html">HDX Data Tables catalog</a> lists 1,167 putative sources of peptide-level HDX-MS measurements across 160 projects. HDX Data Summaries describe experimental conditions and reporting parameters.</p>
+<p>We count each reviewed worksheet or standalone file once if its manual classification in <code>file_descriptions.rds</code> is Uptake, Custom uptake, Recommended HDX Data Table, HDExaminer or HDX Workbench. A workbook can contribute several tables. Multiple proteins, time points or repeated measurements in one worksheet still count as one table.</p>
+<p>Inclusion reflects the content review. Some tables have no reconstructed sequence or coverage map. Select a filename to open the original file in the PRIDE archive.</p>
+</section>
+<section id="hdx-data-summary-index" class="level2">
+<h2 class="anchored" data-anchor-id="hdx-data-summary-index">HDX Data Summary index</h2>
+<p>Each RDS experiment or condition has its own page and CSV export. The catalogue lists the source file and worksheet separately. A dash in the Sheet column indicates a CSV file. Summary counts refer to these individual records.</p>
+<p>Each page preserves the original row order, labels, HDX categories and values for one condition. When a workbook cell spans multiple conditions, the extraction repeats its value at each applicable position. Cell addresses refer to those positions in the RDS.</p>
+</section>
+<section id="protein-sequences" class="level2">
+<h2 class="anchored" data-anchor-id="protein-sequences">Protein sequences</h2>
+<p><a href="./sequences.html">Sequences</a> lists deposited sequences and reconstructions supported by at least two distinct peptides from <code>identified_proteins.rds</code>. Repeated measurements of the same peptide sequence at the same start and end positions count once. Agreement is the fraction of known query residues matched. We use the accession with the highest agreement when it is unique. If several accessions tie, we assign one only when exactly one has a taxonomy ID listed by PRIDE. Text evidence is shown separately and never breaks a tie.</p>
+<p><a href="./proteins.html">Proteins</a> groups these putative assignments by UniProt accession across projects. Its organism comes from the BLAST record. Unresolved ties and sequences without hits remain available under Sequences. A unique assignment alone does not establish identity.</p>
+<p>HDX Workbench reports can supply both a deposited sequence and a separate reconstruction from peptide positions. Reports in the same project with identical peptide sets share one reconstruction. When every peptide matches the deposited sequence at its reported coordinates, the reconstruction links to that sequence for identification and confidence. Ambiguous assignments remain ambiguous. BLAST scores are shown only on the deposited record.</p>
+<section id="confidence-level" class="level3">
+<h3 class="anchored" data-anchor-id="confidence-level">Confidence level</h3>
+<p>The registry counts <strong>Reconstructed sequences</strong> individually and excludes deposited sequences from that column. <strong>Fully matched proteins</strong> counts each UniProt accession once per project if at least one reconstructed or deposited sequence has a Full match.</p>
+<p>Confidence describes support for a sequence’s assigned accession in PRIDE metadata. <strong>Full match</strong> means both checks passed. Sequence agreement is reported separately and may be below 100%.</p>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Confidence level</th>
+<th>Exact PRIDE taxonomy ID match</th>
+<th>Mention in project description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Full match</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Partial match (organism)</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Partial match (text)</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>BLAST only</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ambiguous</strong> means the best candidates remain tied. <strong>Unidentified</strong> means no BLAST hit was retained. Neither status has an assigned accession.</p>
+<p>The sequence viewer marks X as unresolved. The resolved percentage counts non-X positions in the supplied sequence. BLAST coverage, identity and agreement are separate values reported in the RDS. Copy and FASTA download preserve all positions.</p>
+</section>
+<section id="peptide-coverage" class="level3">
+<h3 class="anchored" data-anchor-id="peptide-coverage">Peptide coverage</h3>
+<p>For each reconstruction, the coverage map and Hamuro heatmap share the same source file, worksheet, protein group and distinct peptide records. HaDeX2 places overlapping peptides on separate rows. Maximum overlap counts how many distinct peptides cover the same residue at the most densely covered position. Selecting a bar sets the heatmap to the region containing the peptide start.</p>
+</section>
+<section id="hamuro-retention-rates" class="level3">
+<h3 class="anchored" data-anchor-id="hamuro-retention-rates">Hamuro retention rates</h3>
+<p>On reconstructed sequence pages, each heatmap row represents a distinct peptide defined by its sequence and start and end positions. The browser calculates retention rates for the selected reconstruction using the three lookup tables from <a href="https://github.com/hadexversum/splitteR">splitteR</a>. It follows <code>get_peptide_hrates()</code> for the second, internal and last residues. The first residue and prolines have no rate. Peptides with nonstandard residues remain unscored. These estimates depend on position within a peptide, so overlapping peptides can show different rates at the same protein position. They describe predicted retention rather than measured deuterium uptake.</p>
+<p>Gray cells indicate the first residue, proline, or a peptide containing a nonstandard residue. Blank cells lie outside the peptide. The CSV includes all peptide positions, with missing rates left empty.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>HaDeXDB - Project files and extracted HDX Data Summaries</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="./about.html">
+<p>Data &amp; methods</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

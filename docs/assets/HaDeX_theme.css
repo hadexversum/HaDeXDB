@@ -1,0 +1,72 @@
+/* HaDeXDB table adaptation of hadexversum/HaDeXGUI, inst/app/www/HaDeX_theme.css.
+   Fonts and Bootstrap palette are shared with style.css and hadex.scss.
+   Scope rules to tables so Shiny layout defaults never affect Quarto. */
+main {
+  --hdx-table-line: #bebec3;
+  --hdx-table-heading: #e5e0ea;
+  --hdx-table-stripe: rgba(235, 231, 239, .25);
+  --hdx-table-hover: rgba(204, 194, 214, .4);
+}
+main .datatables { margin: 20px 0; min-height: 0; }
+main table {
+  font-family: Lato, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--hadex-text);
+  background: var(--hadex-paper);
+  --bs-table-color: var(--hadex-text);
+  --bs-table-bg: var(--hadex-paper);
+  --bs-table-striped-bg: var(--hdx-table-stripe);
+  --bs-table-hover-bg: var(--hdx-table-hover);
+  --bs-table-border-color: var(--hdx-table-line);
+}
+main :is(table.dataTable, table.registry-grid, table.evidence-table, table.table) {
+  border: 1px solid var(--hdx-table-line);
+  border-radius: .25rem;
+  border-spacing: 0;
+  margin-inline: auto;
+  font-size: 1rem;
+}
+main table > thead > tr > :is(th,td) {
+  background-color: var(--hdx-table-heading) !important;
+  color: var(--hadex-ink) !important;
+  border-color: var(--hdx-table-line);
+  font-weight: 700;
+  vertical-align: middle;
+}
+main table > tbody > tr > :is(td,th) {
+  border-color: rgba(190,190,195,.55);
+  color: var(--hadex-text);
+  overflow-wrap: anywhere;
+  box-shadow: none !important;
+}
+main table > tbody > tr:nth-child(even) > :is(td,th) { background-color: var(--hdx-table-stripe); }
+main table > tbody > tr:is(:hover,:focus-within) > :is(td,th) { background-color: var(--hdx-table-hover); }
+main table a { color: var(--hadex-link); text-decoration: none; }
+main table a:is(:hover,:focus-visible) { color: #104c31; text-decoration: underline; }
+main .source-grid td:is(.field-source_label,.field-source_value) { font-family: "Fira Code", monospace; font-size: .9rem; }
+main :is(.datatables,.registry-tools,.file-controls,.filter-panel) :is(select,input:not([type=checkbox],[type=radio])) {
+  font: 400 1rem/1.5 Lato, sans-serif;
+  min-height: 36px;
+  border: 1px solid var(--hdx-table-line);
+  border-radius: .25rem;
+  color: var(--hadex-text);
+}
+main .datatables :is(.pagination,.dt-buttons,.dataTables_info,.dataTables_filter,.dataTables_length) {
+  font-family: Lato, sans-serif;
+  font-size: 1rem;
+}
+main .datatables .page-link { color: var(--hadex-indigo-dark); }
+main .datatables .disabled .page-link { color: #666875; }
+main .datatables .active .page-link,
+main .datatables .dt-buttons .btn,
+main #export-report {
+  color: var(--hadex-paper);
+  background: linear-gradient(180deg, #636fa5, #485696);
+  border-color: #485696;
+}
+main .datatables .dt-buttons .btn:is(:hover,:focus-visible),
+main #export-report:is(:hover,:focus-visible) {
+  background: linear-gradient(180deg, #59638f, #3c477c);
+  border-color: #374274;
+}

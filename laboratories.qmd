@@ -1,0 +1,56 @@
+---
+title: "Laboratories"
+format:
+  html:
+    page-layout: article
+    toc: true
+    toc-location: left
+    toc-title: "On this page"
+    toc-depth: 2
+---
+
+<div id="app-status" class="alert alert-info" role="status">Loading laboratories…</div>
+
+::: {#lab-projects hidden=true}
+[← All laboratories](laboratories.qmd)
+
+<div id="lab-heading"></div>
+
+```{r}
+source("R/project_registry.R")
+registry_filters()
+project_registry(show_lab = FALSE)
+```
+
+
+:::
+
+## Table {#laboratory-table}
+
+::: {#lab-directory hidden=true}
+Select a lab head to view their PRIDE projects.
+
+```{r}
+hadexdb_table(laboratory_columns, "laboratories",
+  options = list(pageLength = 10, order = list(),
+                 columnDefs = list(list(targets = which(names(laboratory_columns) == "project_count") - 1L,
+                                        type = "num", className = "dt-right"))))
+```
+:::
+
+## HDX-MS landscape {#hdx-ms-landscape}
+
+```{r}
+source("R/laboratory_map.R")
+locations <- laboratory_locations()
+```
+
+Explore `r nrow(locations)` laboratories. Select a number to zoom in or a green dot to see a laboratory's projects.
+
+```{r}
+laboratory_map(locations)
+```
+
+::: {.small .text-muted}
+World map by [Natural Earth](https://www.naturalearthdata.com/).
+:::
