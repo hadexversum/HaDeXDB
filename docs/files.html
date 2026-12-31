@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>HaDeXDB - File analysis</title>
+<title>HaDeXDB - File format classification</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -190,7 +190,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">File analysis</h1>
+<h1 class="title">File format classification</h1>
 </div>
 
 
@@ -230,7 +230,7 @@ With HDX Data Summaries
 <div class="file-controls">
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<div class="project-picker" data-catalog="summary" data-tables-only="0">
+<div class="project-picker" data-catalog="files" data-field="file_count" data-one="file" data-many="files" data-tables-only="0">
 <select id="project-filter" aria-label="PRIDE project" disabled="">
 <option value="">Loading projects…</option>
 </select>
@@ -239,21 +239,21 @@ Sort by
 <select aria-label="Sort projects by">
 <option value="id">PRIDE ID ↑</option>
 <option value="id-desc">PRIDE ID ↓</option>
-<option value="most">Most summaries</option>
-<option value="fewest">Fewest summaries</option>
+<option value="most">Most files</option>
+<option value="fewest">Fewest files</option>
 </select>
 </label>
 <script>
       (() => {
         const picker = document.currentScript.parentElement;
         const [project, sort] = picker.querySelectorAll('select');
-        const catalog = picker.dataset.catalog;
+        const {field, one, many} = picker.dataset;
         const key = 'hadexdb.projectSort';
         try { sort.value = sessionStorage.getItem(key) || 'id'; } catch {}
 
         picker.populate = (tables, selected) => {
           const rows = Object.entries(tables)
-            .map(([id, project]) => ({id, count: catalog === 'data' ? project.data_table_count : project.report_count}))
+            .map(([id, project]) => ({id, count: project[field]}))
             .filter(row => row.count > 0 || picker.dataset.tablesOnly !== '1');
           rows.sort((a,b) => {
             const id = a.id.localeCompare(b.id);
@@ -263,10 +263,8 @@ Sort by
           });
           project.replaceChildren(new Option('All projects', ''));
           for (const {id, count} of rows) {
-            const noun = catalog === 'data'
-              ? (count === 1 ? 'Table' : 'Tables')
-              : (count === 1 ? 'Summary' : 'Summaries');
-            project.add(new Option(id + ' (' + count + ' HDX Data ' + noun + ')', id));
+            const noun = count === 1 ? one : many;
+            project.add(new Option(id + ' (' + count + ' ' + noun + ')', id));
           }
           project.value = selected;
           if (project.selectedIndex < 0) {
@@ -286,16 +284,16 @@ Sort by
 </div>
 </div>
 </div>
-<p><input type="search" id="filename-query" aria-label="Search filenames" placeholder="Search filenames"> <select id="classification-filter" aria-label="File classification"><option value="">All extension classifications</option></select> <select id="extension-filter" aria-label="Extension"><option value="">All extensions</option></select> <button id="reset-filters" type="button">Reset filters</button></p>
+<p><input type="search" id="filename-query" aria-label="Search filenames" placeholder="Search filenames"> <select id="classification-filter" aria-label="File classification"><option value="">All file categories</option></select> <select id="extension-filter" aria-label="Extension"><option value="">All extensions</option></select> <button id="reset-filters" type="button">Reset filters</button></p>
 </div>
 <div class="cell">
 <div class="cell-output-display">
 <div class="datatables html-widget html-fill-item" id="files-table" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="files-table">{"x":{"style":"bootstrap5","filter":"none","vertical":false,"extensions":["Buttons"],"lazyRender":false,"data":[[],[],[],[],[],[]],"container":"<table class=\"table table-striped table-hover wrap hadexdb-datatable\">\n  <thead>\n    <tr>\n      <th>PRIDE ID<\/th>\n      <th>Filename<\/th>\n      <th>Extension<\/th>\n      <th>Classification by extension<\/th>\n      <th>Manual classification<\/th>\n      <th>HDX Data Summaries<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"Brtlip","pageLength":25,"order":[],"language":{"emptyTable":"No files match these filters."},"columns":[{"data":"pride_id","name":"pride_id","className":"field-pride_id","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('files','pride_id',data,type,row); }"},{"data":"name","name":"name","className":"field-name","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('files','name',data,type,row); }"},{"data":"extension","name":"extension","className":"field-extension","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('files','extension',data,type,row); }"},{"data":"classification","name":"classification","className":"field-classification","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('files','classification',data,type,row); }"},{"data":"manual_classification","name":"manual_classification","className":"field-manual_classification","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('files','manual_classification',data,type,row); }"},{"data":"report_count","name":"report_count","className":"field-report_count","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('files','report_count',data,type,row); }"}],"initComplete":"function(){ HDX.initTable('files', this.api(), []); }","buttons":[{"extend":"copyHtml5","text":"Copy","exportOptions":{"orthogonal":"export","columns":"_all","trim":false,"stripHtml":false,"stripNewlines":false}},{"extend":"csvHtml5","text":"Export CSV","filename":"HaDeXDB-files","exportOptions":{"orthogonal":"export","columns":"_all","trim":false,"stripHtml":false,"stripNewlines":false}}],"columnDefs":[{"name":"PRIDE ID","targets":0},{"name":"Filename","targets":1},{"name":"Extension","targets":2},{"name":"Classification by extension","targets":3},{"name":"Manual classification","targets":4},{"name":"HDX Data Summaries","targets":5}],"autoWidth":false,"orderClasses":false}},"evals":["options.columns.0.render","options.columns.1.render","options.columns.2.render","options.columns.3.render","options.columns.4.render","options.columns.5.render","options.initComplete"],"jsHooks":[]}</script>
+<script type="application/json" data-for="files-table">{"x":{"style":"bootstrap5","filter":"none","vertical":false,"extensions":["Buttons"],"lazyRender":false,"data":[[],[],[],[],[],[]],"container":"<table class=\"table table-striped table-hover wrap hadexdb-datatable\">\n  <thead>\n    <tr>\n      <th>PRIDE ID<\/th>\n      <th>Filename<\/th>\n      <th>Extension<\/th>\n      <th>Classification by extension<\/th>\n      <th>Content classification<\/th>\n      <th>HDX Data Summaries<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"Brtlip","pageLength":25,"order":[],"language":{"emptyTable":"No files match these filters."},"columns":[{"data":"pride_id","name":"pride_id","className":"field-pride_id","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('files','pride_id',data,type,row); }"},{"data":"name","name":"name","className":"field-name","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('files','name',data,type,row); }"},{"data":"extension","name":"extension","className":"field-extension","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('files','extension',data,type,row); }"},{"data":"classification","name":"classification","className":"field-classification","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('files','classification',data,type,row); }"},{"data":"manual_classification","name":"manual_classification","className":"field-manual_classification","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('files','manual_classification',data,type,row); }"},{"data":"report_count","name":"report_count","className":"field-report_count","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('files','report_count',data,type,row); }"}],"initComplete":"function(){ HDX.initTable('files', this.api(), []); }","buttons":[{"extend":"copyHtml5","text":"Copy","exportOptions":{"orthogonal":"export","columns":"_all","trim":false,"stripHtml":false,"stripNewlines":false}},{"extend":"csvHtml5","text":"Export CSV","filename":"HaDeXDB-files","exportOptions":{"orthogonal":"export","columns":"_all","trim":false,"stripHtml":false,"stripNewlines":false}}],"columnDefs":[{"name":"PRIDE ID","targets":0},{"name":"Filename","targets":1},{"name":"Extension","targets":2},{"name":"Classification by extension","targets":3},{"name":"Content classification","targets":4},{"name":"HDX Data Summaries","targets":5}],"autoWidth":false,"orderClasses":false}},"evals":["options.columns.0.render","options.columns.1.render","options.columns.2.render","options.columns.3.render","options.columns.4.render","options.columns.5.render","options.initComplete"],"jsHooks":[]}</script>
 </div>
 </div>
 <div class="caption-note">
-<p>Manual classification applies to the whole file when recorded. For workbooks, see worksheet analysis for individual classifications. To find compressed raw data, select Vendor-Specific Raw Instrument Data and filter by archive extension, such as zip or rar. Select a count to see the HDX Data Summaries in that file. Matches use exact filenames or a unique match ignoring whitespace. Open the PRIDE project to access deposited files.</p>
+<p>Each row represents one deposited file. The file extension determines its format category. For workbooks reviewed by sheet, select <strong>View content entries</strong> to see each classification. To find compressed raw data, select Vendor-Specific Raw Instrument Data and an archive extension such as zip or rar. Select a summary count to explore that file’s HDX Data Summaries.</p>
 </div>
 
 

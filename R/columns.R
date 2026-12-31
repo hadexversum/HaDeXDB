@@ -6,7 +6,7 @@ project_columns <- c(
   lab_head = "Lab head and affiliation",
   p_date = "PRIDE publication date",
   file_count = "Files",
-  worksheet_count = "Worksheets",
+  content_entry_count = "Content entries",
   reconstructed_count = "Reconstructed sequences",
   full_match_protein_count = "Fully matched proteins",
   report_count = "HDX Data Summaries",
@@ -26,15 +26,15 @@ file_columns <- c(
   name = "Filename",
   extension = "Extension",
   classification = "Classification by extension",
-  manual_classification = "Manual classification",
+  manual_classification = "Content classification",
   report_count = "HDX Data Summaries"
 )
 
 worksheet_columns <- c(
   pride_id = "PRIDE ID",
   name = "Filename",
-  sheet = "Worksheet",
-  manual_classification = "Manual classification"
+  sheet = "Sheet",
+  manual_classification = "Content classification"
 )
 
 search_project_columns <- c(
@@ -77,7 +77,7 @@ source_columns <- c(
 # The detailed export keeps one row per value, including original provenance.
 summary_csv_columns <- c(
   pride_id = "Project", title = "HDX Data Summary", file = "Source file",
-  sheet = "Worksheet", label = "Original row label", category = "HDX Data Summary category",
+  sheet = "Sheet", label = "Original row label", category = "HDX Data Summary category",
   heading = "Protein or condition", value = "Value",
   source_label = "Label cell", source_value = "Value cell"
 )

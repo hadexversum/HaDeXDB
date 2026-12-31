@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>HaDeXDB - File content analysis</title>
+<title>HaDeXDB - File content curation</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -190,7 +190,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">File content analysis</h1>
+<h1 class="title">File content curation</h1>
 </div>
 
 
@@ -211,15 +211,15 @@ ul.task-list li input[type="checkbox"] {
 
 </div>
 <div id="app-status" class="alert alert-info" role="status">
-Loading file content…
+Loading content entries…
 </div>
-<div id="worksheet-coverage" role="status">
+<div id="content-coverage" role="status">
 
 </div>
 <div class="file-controls">
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<div class="project-picker" data-catalog="summary" data-tables-only="0">
+<div class="project-picker" data-catalog="content" data-field="content_entry_count" data-one="content entry" data-many="content entries" data-tables-only="0">
 <select id="project-filter" aria-label="PRIDE project" disabled="">
 <option value="">Loading projects…</option>
 </select>
@@ -228,21 +228,21 @@ Sort by
 <select aria-label="Sort projects by">
 <option value="id">PRIDE ID ↑</option>
 <option value="id-desc">PRIDE ID ↓</option>
-<option value="most">Most summaries</option>
-<option value="fewest">Fewest summaries</option>
+<option value="most">Most content entries</option>
+<option value="fewest">Fewest content entries</option>
 </select>
 </label>
 <script>
       (() => {
         const picker = document.currentScript.parentElement;
         const [project, sort] = picker.querySelectorAll('select');
-        const catalog = picker.dataset.catalog;
+        const {field, one, many} = picker.dataset;
         const key = 'hadexdb.projectSort';
         try { sort.value = sessionStorage.getItem(key) || 'id'; } catch {}
 
         picker.populate = (tables, selected) => {
           const rows = Object.entries(tables)
-            .map(([id, project]) => ({id, count: catalog === 'data' ? project.data_table_count : project.report_count}))
+            .map(([id, project]) => ({id, count: project[field]}))
             .filter(row => row.count > 0 || picker.dataset.tablesOnly !== '1');
           rows.sort((a,b) => {
             const id = a.id.localeCompare(b.id);
@@ -252,10 +252,8 @@ Sort by
           });
           project.replaceChildren(new Option('All projects', ''));
           for (const {id, count} of rows) {
-            const noun = catalog === 'data'
-              ? (count === 1 ? 'Table' : 'Tables')
-              : (count === 1 ? 'Summary' : 'Summaries');
-            project.add(new Option(id + ' (' + count + ' HDX Data ' + noun + ')', id));
+            const noun = count === 1 ? one : many;
+            project.add(new Option(id + ' (' + count + ' ' + noun + ')', id));
           }
           project.value = selected;
           if (project.selectedIndex < 0) {
@@ -275,25 +273,27 @@ Sort by
 </div>
 </div>
 </div>
-<input type="search" id="filename-query" aria-label="Search filenames" placeholder="Search filenames"> <input type="search" id="sheet-query" aria-label="Search worksheet names" placeholder="Search worksheet names">
+<input type="search" id="filename-query" aria-label="Search filenames" placeholder="Search filenames"> <input type="search" id="sheet-query" aria-label="Search sheet names" placeholder="Search sheet names">
 <details id="manual-filter">
 <summary>
-Manual classification
+Content classification
 </summary>
 <div id="manual-options">
 
 </div>
 </details>
-<p><select id="review-filter" aria-label="Review status"><option value="">All review statuses</option><option>Reviewed</option><option>Unreviewed</option></select> <button id="reset-filters" type="button">Reset filters</button></p>
+<button id="reset-filters" type="button">
+Reset filters
+</button>
 </div>
 <div class="cell">
 <div class="cell-output-display">
 <div class="datatables html-widget html-fill-item" id="worksheets-table" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="worksheets-table">{"x":{"style":"bootstrap5","filter":"none","vertical":false,"extensions":["Buttons"],"lazyRender":false,"data":[[],[],[],[]],"container":"<table class=\"table table-striped table-hover wrap hadexdb-datatable\">\n  <thead>\n    <tr>\n      <th>PRIDE ID<\/th>\n      <th>Filename<\/th>\n      <th>Worksheet<\/th>\n      <th>Manual classification<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"Brtlip","pageLength":25,"order":[],"language":{"emptyTable":"No named worksheets match these filters."},"columns":[{"data":"pride_id","name":"pride_id","className":"field-pride_id","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('worksheets','pride_id',data,type,row); }"},{"data":"name","name":"name","className":"field-name","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('worksheets','name',data,type,row); }"},{"data":"sheet","name":"sheet","className":"field-sheet","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('worksheets','sheet',data,type,row); }"},{"data":"manual_classification","name":"manual_classification","className":"field-manual_classification","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('worksheets','manual_classification',data,type,row); }"}],"initComplete":"function(){ HDX.initTable('worksheets', this.api(), []); }","buttons":[{"extend":"copyHtml5","text":"Copy","exportOptions":{"orthogonal":"export","columns":"_all","trim":false,"stripHtml":false,"stripNewlines":false}},{"extend":"csvHtml5","text":"Export CSV","filename":"HaDeXDB-worksheets","exportOptions":{"orthogonal":"export","columns":"_all","trim":false,"stripHtml":false,"stripNewlines":false}}],"columnDefs":[{"name":"PRIDE ID","targets":0},{"name":"Filename","targets":1},{"name":"Worksheet","targets":2},{"name":"Manual classification","targets":3}],"autoWidth":false,"orderClasses":false}},"evals":["options.columns.0.render","options.columns.1.render","options.columns.2.render","options.columns.3.render","options.initComplete"],"jsHooks":[]}</script>
+<script type="application/json" data-for="worksheets-table">{"x":{"style":"bootstrap5","filter":"none","vertical":false,"extensions":["Buttons"],"lazyRender":false,"data":[[],[],[],[]],"container":"<table class=\"table table-striped table-hover wrap hadexdb-datatable\">\n  <thead>\n    <tr>\n      <th>PRIDE ID<\/th>\n      <th>Filename<\/th>\n      <th>Sheet<\/th>\n      <th>Content classification<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"Brtlip","pageLength":25,"order":[],"language":{"emptyTable":"No content entries match these filters."},"columns":[{"data":"pride_id","name":"pride_id","className":"field-pride_id","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('worksheets','pride_id',data,type,row); }"},{"data":"name","name":"name","className":"field-name","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('worksheets','name',data,type,row); }"},{"data":"sheet","name":"sheet","className":"field-sheet","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('worksheets','sheet',data,type,row); }"},{"data":"manual_classification","name":"manual_classification","className":"field-manual_classification","defaultContent":"","render":"function(data,type,row){ return HDX.renderCell('worksheets','manual_classification',data,type,row); }"}],"initComplete":"function(){ HDX.initTable('worksheets', this.api(), []); }","buttons":[{"extend":"copyHtml5","text":"Copy","exportOptions":{"orthogonal":"export","columns":"_all","trim":false,"stripHtml":false,"stripNewlines":false}},{"extend":"csvHtml5","text":"Export CSV","filename":"HaDeXDB-worksheets","exportOptions":{"orthogonal":"export","columns":"_all","trim":false,"stripHtml":false,"stripNewlines":false}}],"columnDefs":[{"name":"PRIDE ID","targets":0},{"name":"Filename","targets":1},{"name":"Sheet","targets":2},{"name":"Content classification","targets":3}],"autoWidth":false,"orderClasses":false}},"evals":["options.columns.0.render","options.columns.1.render","options.columns.2.render","options.columns.3.render","options.initComplete"],"jsHooks":[]}</script>
 </div>
 </div>
 <div class="caption-note">
-<p>Each row represents one named worksheet. Select any combination of manual classifications. A worksheet matches if it has any selected classification. Workbooks without recorded sheet names appear only in file analysis.</p>
+<p>Each content entry represents one reviewed sheet or a file reviewed as a whole. A dash in the Sheet column indicates a whole-file review. Select one or more classifications to show entries matching any of them. Select a filename to open the PRIDE file.</p>
 </div>
 
 

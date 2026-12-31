@@ -189,18 +189,19 @@ window.HDX = (function () {
       if (column === 'reconstructed_count') return value ? link(page('sequences',{project:pid,source:'reconstructed'}), number(value)) : '0';
       if (column === 'full_match_protein_count') return value ? link(page('proteins',{project:pid,confidence:'full'}), number(value)) : '0';
       if (column === 'data_table_count') return value ? link(page('data-tables',{project:pid}), number(value)) : '0';
-      if (column === 'worksheet_count') return value ? link(page('worksheets',{project:pid}), number(value)) : '0';
+      if (column === 'content_entry_count') return value ? link(page('worksheets',{project:pid}), number(value)) : '0';
       if (column === 'file_count') return link(page('files',{project:pid}), number(value));
       if (column === 'report_count') return value ? link(page('table1',{project:pid}), number(value)) : '0';
       if (column === 'doi') return String(value || '').split(' | ').filter(Boolean).map((doi,i)=>`<a href="${esc('https://doi.org/'+encodeURI(doi))}" title="${esc(doi)}">${i ? 'DOI '+(i+1) : 'DOI'} ↗</a>`).join('<br>');
     }
-    if (kind === 'data-tables') {
+    if (kind === 'data-tables' || kind === 'worksheets') {
       if (column === 'name') return fileLink({...row,file:value});
-      if (column === 'sheet' && !value) return 'Standalone file';
+      if (column === 'sheet' && !value) return '-';
     }
     if (kind === 'worksheets' || kind === 'data-tables' || kind === 'files') {
       if (column === 'manual_classification' && row.worksheets?.length)
-        return link(page('worksheets',{project:pid, file:row.name}), 'View worksheets →');
+        return link(page('worksheets',{project:pid, file:row.name}), 'View content entries →');
+      if (column === 'manual_classification') return esc(contentLabel(value));
       if (column === 'pride_id') return link(page('project',{project:pid}), value);
       if (column === 'report_count') {
         if (!value) return '';
@@ -330,19 +331,35 @@ window.HDX = (function () {
     };
     render();
   }
-  function coverage(files) {
-    const books = files.filter(f => f.worksheets.length || /^(xlsx?|xlsm|xlsb|ods)$/i.test(f.extension));
-    if (!books.length) return 'No workbooks identified.';
-    const reviewed = books.filter(f => f.content_reviewed).length;
-    return `${number(reviewed)} of ${number(books.length)} workbooks analyzed. ` +
-      (reviewed < books.length ? 'Sheet counts are incomplete.' : '');
+  function contentLabel(value) {
+    if (!value) return '-';
+    if (value.startsWith('tentative_')) return contentLabel(value.slice(10)) + ' (tentative)';
+    const label = value.replace(/^hdx_examiner/, 'HDExaminer').replace(/^hdx_workbench/, 'HDX Workbench')
+      .replace(/^recommended_table_1$/, 'HDX Data Summary').replace(/^recommended_table_2$/, 'Recommended HDX Data Table')
+      .replace(/^iadbs_report$/, 'IADBs report').replace(/^fasta$/, 'FASTA').replaceAll('_', ' ');
+    return label[0].toUpperCase() + label.slice(1);
+  }
+
+  // Count each reviewed sheet, or the file itself for a whole-file review.
+  function contentEntries(files) {
+    return files.flatMap(file => (file.worksheets.length ? file.worksheets : [file])
+      .filter(item => item.content_reviewed)
+      .map(item => ({name:file.name, pride_id:file.pride_id, sheet:item.sheet || '',
+        manual_classification:item.manual_classification, data_table_type:item.data_table_type})));
+  }
+
+  function contentSummary(entries) {
+    if (!entries.length) return 'No content entries recorded.';
+    const files = new Set(entries.map(r => JSON.stringify([r.pride_id,r.name]))).size;
+    return number(entries.length) + (entries.length === 1 ? ' content entry' : ' content entries') +
+      ' across ' + number(files) + (files === 1 ? ' reviewed file.' : ' reviewed files.');
   }
 
   function breakdown(rows, headings, fields, weight = () => 1) {
     if (!rows.length) return '';
     const groups = new Map();
     rows.forEach(row => {
-      const values = fields.map(field => row[field] || '-');
+      const values = fields.map(field => field === 'manual_classification' ? contentLabel(row[field]) : row[field] || '-');
       const key = JSON.stringify(values);
       if (!groups.has(key)) groups.set(key, {values, count:0});
       groups.get(key).count += weight(row);
@@ -363,25 +380,23 @@ window.HDX = (function () {
     }
     await Promise.all(['projects','files'].map(get));
     projectContext(pid);
-    const files = data.files[pid], sheets = files.flatMap(f => f.worksheets);
+    const files = data.files[pid], entries = contentEntries(files);
     const project = data.projects[pid], count = project.report_count;
     function section(title, target, action, summary, table = '') {
       const open = action ? link(page(target,{project:pid}),action+' →') : '';
       return `<section><header><h2>${title}</h2>${open}</header><p>${esc(summary)}</p>${table}</section>`;
     }
     byId('project-overview').innerHTML =
-      section('File analysis','files','Explore files',number(files.length)+(files.length===1?' file':' files'),
+      section('File format classification','files','Explore files',number(files.length)+(files.length===1?' file':' files'),
         breakdown(files,['Classification by extension','Extension','Files'],['classification','extension'])) +
-      section('File content analysis','worksheets',sheets.length ? 'Explore file content' : '',
-        (sheets.length ? number(sheets.length)+(sheets.length===1?' named worksheet. ':' named worksheets. ') :
-          'No worksheet names recorded. ') + coverage(files),
-        breakdown(sheets,['Manual classification','Worksheets'],['manual_classification'])) +
+      section('File content curation','worksheets',entries.length ? 'Explore content entries' : '',
+        contentSummary(entries), breakdown(entries,['Content classification','Content entries'],['manual_classification'])) +
       section('HDX Data Summaries','table1',count ? 'Explore HDX Data Summaries' : '',
         count ? number(count)+' extracted '+summaryName(count) : 'No HDX Data Summaries extracted.') +
       section('HDX Data Tables','data-tables',project.data_table_count ? 'Explore HDX Data Tables' : '',
         project.data_table_count ? number(project.data_table_count)+' putative HDX Data Table'+(project.data_table_count===1?'':'s')
           : 'No HDX Data Tables identified.') +
-      section('Protein sequences','sequences',project.sequence_count ? 'Explore sequences' : '',
+      section('Reconstructed protein sequences','sequences',project.sequence_count ? 'Explore sequences' : '',
         project.sequence_count ? `${project.sequence_count} sequence record${project.sequence_count===1?'':'s'}, ${project.sequences_with_hits} with BLAST hits and ${project.sequences_with_text} with text evidence`
           : 'No sequence records available.',
         project.sequence_count ? breakdown(Object.entries(project.sequence_origins)
@@ -396,20 +411,18 @@ window.HDX = (function () {
   function setupWorksheets(kind) {
     const catalog = kind==='data-tables';
     const api = apis[kind], menu = byId('manual-filter'), choices = byId('manual-options');
-    const summary = menu.querySelector('summary'), reviewFilter = byId('review-filter');
+    const summary = menu.querySelector('summary');
     let rows;
     function render() {
       const selected = new Set([...choices.querySelectorAll('input:checked')].map(input => input.value));
-      summary.textContent = 'Manual classification' + (selected.size ? ' ('+selected.size+')' : '');
+      summary.textContent = 'Content classification' + (selected.size ? ' ('+selected.size+')' : '');
       updateUrl({file:val('filename-query'),sheet:val('sheet-query')});
       const file = val('filename-query').trim().toLowerCase(), sheet = val('sheet-query').trim().toLowerCase();
-      const review = val('review-filter');
       fill(api, rows.filter(r => r.name.toLowerCase().includes(file) && r.sheet.toLowerCase().includes(sheet) &&
-        (!review || review === r.status) && (!selected.size || selected.has(r.manual_classification))));
+        (!selected.size || selected.has(r.manual_classification))));
     }
     function reset() {
       byId('filename-query').value = byId('sheet-query').value = '';
-      if (reviewFilter) reviewFilter.value = '';
       choices.querySelectorAll('input').forEach(input => { input.checked = false; });
       menu.open = false;
       render();
@@ -419,23 +432,16 @@ window.HDX = (function () {
       projectContext(pid);
       api.columns('pride_id:name').visible(!pid);
       const files = inventoryRows(pid);
-      rows = files.flatMap(f => {
-        const items = catalog && !f.worksheets.length ? [f] : f.worksheets;
-        return items.filter(s=>!catalog || s.data_table_type).map(s=>({
-          name:f.name, pride_id:f.pride_id, sheet:s.sheet || '',
-          manual_classification:catalog ? s.data_table_type : s.manual_classification,
-          status:s.content_reviewed ? 'Reviewed' : 'Unreviewed'
-        }));
-      });
-      if (!catalog) byId('worksheet-coverage').textContent = coverage(files);
+      const entries = contentEntries(files);
+      rows = catalog ? entries.filter(r => r.data_table_type)
+        .map(r => ({...r, manual_classification:r.data_table_type})) : entries;
+      if (!catalog) byId('content-coverage').textContent = contentSummary(entries);
       choices.innerHTML = [...new Set(rows.map(r => r.manual_classification))].sort()
-        .map(c => `<label><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label>`).join('');
-      if (reviewFilter) reviewFilter.hidden = new Set(rows.map(r=>r.status)).size < 2;
+        .map(c => `<label><input type="checkbox" value="${esc(c)}"> ${esc(contentLabel(c))}</label>`).join('');
       reset();
       updateUrl({project:pid});
     }
     choices.onchange = render;
-    if (reviewFilter) reviewFilter.onchange = render;
     document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
     menu.onkeydown = e => { if (e.key === 'Escape') { menu.open = false; summary.focus(); } };
     byId('filename-query').oninput = byId('sheet-query').oninput = render;
@@ -494,7 +500,7 @@ window.HDX = (function () {
       all.textContent = `All files (${number(records.length)})`;
       linked.textContent = `With HDX Data Summaries (${number(linkedCount)})`;
       linked.disabled = linkedCount === 0;
-      options('classification-filter',records.map(row => row.classification),'All classifications');
+      options('classification-filter',records.map(row => row.classification),'All file categories');
       options('extension-filter',records.map(row => row.extension),'All extensions');
       selectScope(withTable1);
     }
@@ -608,8 +614,8 @@ window.HDX = (function () {
       <h3>Original data source</h3>
       <dl class="source-citation">
       <dt>PRIDE file</dt><dd>${fileLink(entries[0], true)}</dd>
-      ${csv?'':'<dt>Worksheet</dt><dd>'+esc(report.sheet)+'</dd>'}
-      <dt>${csv?'CSV location':'Worksheet location'}</dt><dd>${esc(position)}</dd></dl>
+      ${csv?'':'<dt>Sheet</dt><dd>'+esc(report.sheet)+'</dd>'}
+      <dt>${csv?'CSV location':'Cell range'}</dt><dd>${esc(position)}</dd></dl>
       ${csv ? '<p class="caption-note">Letters identify CSV fields. Record 1 includes the header.</p>' :
         '<p class="source-note">Due to the presence of merged cells, the address shown may differ from the cell that stores the value.</p>'}
       <div class="registry-scroll">${detailTable('source','registry-grid source-grid',all,{})}</div>

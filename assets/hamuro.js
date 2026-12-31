@@ -160,6 +160,10 @@ function showCoverage(peptides,length,match,selectRegion) {
   });
   const singular = ranges.length===1 && !ranges[0].includes('-');
   get('count').textContent = peptides.length;
+  const totalDepth = depth.reduce((sum, count) => sum + count, 0);
+  const covered = depth.reduce((sum, count) => sum + (count > 0), 0);
+  get('percent').textContent = (100 * covered / length).toFixed(2) + '%';
+  get('redundancy').textContent = (totalDepth / length).toFixed(2);
   const overlap = get('overlap');
   const labels = overlap.dataset;
   overlap.textContent = peak===1 ? labels.none :

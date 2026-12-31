@@ -43,6 +43,8 @@ hadexdb_table(blast_columns, "blast", options = list(
 <div id="coverage-content" class="peptide-plot" hidden>
   <dl class="sequence-stats">
     <dt>Number of distinct peptides:</dt><dd id="coverage-count"></dd>
+    <dt>Sequence coverage:</dt><dd id="coverage-percent"></dd>
+    <dt>Average peptide redundancy:</dt><dd><span id="coverage-redundancy"></span> peptides per position</dd>
     <dt>Maximum overlap:</dt><dd id="coverage-overlap" data-none="None" data-one="peptides at position" data-many="peptides at positions"></dd>
   </dl>
   <div class="coverage-scroll">
@@ -51,7 +53,7 @@ hadexdb_table(blast_columns, "blast", options = list(
     <div class="coverage-axis-title">Residue position</div>
   </div>
   <p class="plot-readout" id="coverage-detail" aria-live="polite">Select a peptide to highlight it in the sequence and show its starting region in the Hamuro heatmap.</p>
-  <small>Calculated in your browser using retention tables from <a href="https://github.com/hadexversum/HaDeX2">HaDeX2</a>.</small>
+  <small>Both metrics use the full reconstructed sequence length. Uncovered positions contribute zero. Peptide layout by <a href="https://github.com/hadexversum/HaDeX2">HaDeX2</a>.</small>
 </div>
 ```
 
@@ -73,7 +75,7 @@ hadexdb_table(blast_columns, "blast", options = list(
   <p id="hamuro-empty" hidden>No peptide covers this region.</p>
   <p class="plot-readout" id="hamuro-value" aria-live="polite">Select a cell to see the peptide range, residue and retention rate.</p>
   <small>Each row represents one peptide. Numbers show estimated retention rates. A dash indicates no rate.</small>
-  <small>Calculated in your browser using retention tables from <a href="https://github.com/hadexversum/splitteR">splitteR</a>.</small>
+  <small>Calculated using retention tables from <a href="https://github.com/hadexversum/splitteR">splitteR</a> (implemented following Hamuro, 2020, (10.1021/jasms.0c00260).</small>
 </div>
 ```
 

@@ -286,7 +286,7 @@ window.proteinViews = function({byId, esc, number, page, link, badge, fileLink, 
     byId('protein-source-info').innerHTML = `<dl class="source-citation">
       <dt>PRIDE file</dt><dd>${fileLink({...r,file:r.source_file},true)}</dd>
       ${otherFiles ? '<dt>Same peptide set</dt><dd><details><summary>'+ (files.length-1)+' additional PRIDE files</summary>'+otherFiles+'</details></dd>' : ''}
-      ${sheet ? '<dt>Worksheet</dt><dd>'+sheet+'</dd>' : ''}
+      ${sheet ? '<dt>Sheet</dt><dd>'+sheet+'</dd>' : ''}
       <dt>Project</dt><dd>${link(page('project',{project:r.pride_id}),r.pride_id)}</dd>
       <dt>Sequence record</dt><dd>${esc(id)}</dd></dl>`;
   }

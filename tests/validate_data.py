@@ -53,6 +53,7 @@ observed = {(pid, f["name"], r.get("sheet")): (r["manual_classification"],r["con
             for pid, group in files.items() for f in group for r in (f["worksheets"] or [f])}
 assert len(observed) == len(reviews)
 assert observed == {(r["pride_id"],r["file"],r.get("sheet")): (r["manual_classification"],r["content_reviewed"]) for r in reviews}
+assert sum(r["content_reviewed"] for r in reviews) == manifest["counts"]["content_entries"]
 assert sum(bool(r.get("sheet")) for r in reviews) == manifest["counts"]["worksheets"]
 expected = {(r["pride_id"], r["file"]): (r["ext"], r["extension_classification"]) for r in source}
 actual = {(pid, f["name"]): (f["extension"], f["classification"]) for pid, rows in files.items() for f in rows}
@@ -80,6 +81,7 @@ for pid, project in projects.items():
         assert {index[k]["display_heading"] for k in t["entries"]} == set(t["headings"])
     assert project["table1_entry_count"] == len(entries)
     assert project["file_count"] == len(files[pid])
+    assert project["content_entry_count"] == sum(r["content_reviewed"] for r in reviews if r["pride_id"] == pid)
     assert project["worksheet_count"] == sum(len(f["worksheets"]) for f in files[pid])
     assert project["report_count"] == len(tables) == sum(f["report_count"] for f in files[pid])
     keys = [e["entry_id"] for e in entries]

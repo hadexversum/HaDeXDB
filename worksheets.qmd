@@ -1,24 +1,23 @@
 ---
-title: "File content analysis"
+title: "File content curation"
 ---
 
 <div id="project-context" class="project-context"></div>
-<div id="app-status" class="alert alert-info" role="status">Loading file content…</div>
-<div id="worksheet-coverage" role="status"></div>
+<div id="app-status" class="alert alert-info" role="status">Loading content entries…</div>
+<div id="content-coverage" role="status"></div>
 <div class="file-controls">
 
 ```{r}
 source("R/project_filter.R")
-project_filter(tables_only = FALSE)
+project_filter(tables_only = FALSE, catalog = "content")
 ```
 
 <input type="search" id="filename-query" aria-label="Search filenames" placeholder="Search filenames">
-<input type="search" id="sheet-query" aria-label="Search worksheet names" placeholder="Search worksheet names">
+<input type="search" id="sheet-query" aria-label="Search sheet names" placeholder="Search sheet names">
 <details id="manual-filter">
-<summary>Manual classification</summary>
+<summary>Content classification</summary>
 <div id="manual-options"></div>
 </details>
-<select id="review-filter" aria-label="Review status"><option value="">All review statuses</option><option>Reviewed</option><option>Unreviewed</option></select>
 <button id="reset-filters" type="button">Reset filters</button>
 </div>
 
@@ -26,10 +25,10 @@ project_filter(tables_only = FALSE)
 source("R/tables.R")
 hadexdb_table(worksheet_columns, "worksheets", options = list(
   dom = "Brtlip", pageLength = 25, order = list(),
-  language = list(emptyTable = "No named worksheets match these filters.")
+  language = list(emptyTable = "No content entries match these filters.")
 ))
 ```
 
 ::: {.caption-note}
-Each row represents one named worksheet. Select any combination of manual classifications. A worksheet matches if it has any selected classification. Workbooks without recorded sheet names appear only in file analysis.
+Each content entry represents one reviewed sheet or a file reviewed as a whole. A dash in the Sheet column indicates a whole-file review. Select one or more classifications to show entries matching any of them. Select a filename to open the PRIDE file.
 :::

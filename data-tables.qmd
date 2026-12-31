@@ -5,20 +5,20 @@ title: "HDX Data Tables"
 <div id="project-context" class="project-context"></div>
 <div id="app-status" class="alert alert-info" role="status">Loading HDX Data Tables…</div>
 
-Each row identifies a worksheet or standalone file annotated as containing peptide-level HDX-MS data. Select a filename to open the original PRIDE file. [How tables are counted](about.qmd#hdx-data-tables)
+Each row is a content entry that may contain peptide-level HDX-MS measurements. A dash in the Sheet column indicates a whole-file review. Select a filename to open the original PRIDE file. [How tables are counted](about.qmd#hdx-data-tables)
 
 
 <div class="file-controls">
 
 ```{r}
 source("R/project_filter.R")
-project_filter(data_tables = TRUE)
+project_filter(catalog = "data")
 ```
 
 <input type="search" id="filename-query" aria-label="Search filenames" placeholder="Search filenames">
-<input type="search" id="sheet-query" aria-label="Search worksheet names" placeholder="Search worksheet names">
+<input type="search" id="sheet-query" aria-label="Search sheet names" placeholder="Search sheet names">
 <details id="manual-filter">
-<summary>Manual classification</summary>
+<summary>Content classification</summary>
 <div id="manual-options"></div>
 </details>
 <button id="reset-filters" type="button">Reset filters</button>

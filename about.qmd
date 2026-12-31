@@ -32,7 +32,7 @@ stat_count <- function(key) stat_number(stats$counts[[key]])
 
 ### Projects and laboratories
 
-The [project registry](index.qmd) covers `r stat_count("laboratories")` [laboratories](laboratories.qmd) in `r stat_count("countries")` countries, based on their affiliations. The file inventory includes `r stat_count("worksheets")` annotated worksheets.
+The [project registry](index.qmd) covers `r stat_count("laboratories")` [laboratories](laboratories.qmd) in `r stat_count("countries")` countries, based on their affiliations. The [file content catalog](worksheets.qmd) lists **`r stat_count("content_entries")` content entries**. These include `r stat_count("worksheets")` reviewed sheets and `r stat_number(stats$counts$content_entries - stats$counts$worksheets)` whole-file reviews.
 
 **Projects by PRIDE release year**
 
@@ -64,7 +64,7 @@ The first two counts include projects with both data types. The summaries contai
 chart_html(stat_bars(stats$formats))
 ```
 
-Each candidate worksheet or standalone file counts once.
+Each qualifying content entry counts once.
 :::
 ::::
 
@@ -123,9 +123,11 @@ Projects without extracted records are labeled accordingly. This resource does n
 
 ## Search behavior
 
-Worksheet analysis lists named worksheets from the manual inventory. Unknown means reviewed but unidentified. Unreviewed workbooks have no known sheet count. File-level reviews remain in file analysis. Extracted HDX Data Summaries are counted independently.
+[File content curation](worksheets.qmd) lists one **content entry** per reviewed sheet or whole-file review. A workbook with three reviewed sheets contributes three entries and one file. A reviewed CSV contributes one entry and one file. Unreviewed files appear only in [File format classification](files.qmd). A count of zero means no content reviews are recorded.
 
-The main search covers project accessions, titles, PI and laboratory annotations, original parameter labels, standardized labels, candidate headings, filenames, worksheet names, and extracted values. Multiple text terms must occur in the searchable content of an entry together with its project metadata.
+**Unknown** means the reviewer could not identify the content. Classifications marked **(tentative)** are provisional. HDX Data Summaries are counted independently.
+
+[Search HDX Data Summaries](search.qmd) covers project accessions, titles, PI and laboratory annotations, original parameter labels, standardized labels, candidate headings, filenames, sheet names, and extracted values. Multiple text terms must occur in the searchable content of an entry together with its project metadata.
 
 Parameter-specific conditions use the supplied broad parameter classes and are combined with AND at project level. Each condition can be supported by a different entry. A project may therefore satisfy conditions reported for different experiments.
 
@@ -133,7 +135,7 @@ Parameter-specific conditions use the supplied broad parameter classes and are c
 
 ## Source provenance and access
 
-Each HDX Data Summary identifies the source filename, worksheet or CSV and original cell positions recorded in the RDS. Select the filename to download the source file from the PRIDE FTP archive. Inventory filenames can differ in spaces and underscores. Cell addresses use A1 notation.
+Each HDX Data Summary identifies the source file, sheet name when available, and original cell positions. Select the filename to download the source file from the PRIDE FTP archive. Inventory filenames can differ in spaces and underscores. Cell addresses use A1 notation.
 
 ## Website architecture
 
@@ -143,13 +145,13 @@ Quarto renders R `DT` htmlwidgets using Bootstrap 5 styling. JavaScript loads th
 
 The [HDX Data Tables catalog](data-tables.qmd) lists `r stat_count("data_tables")` putative sources of peptide-level HDX-MS measurements across `r stat_count("projects_with_data_tables")` projects. HDX Data Summaries describe experimental conditions and reporting parameters.
 
-We count each reviewed worksheet or standalone file once if its manual classification in `file_descriptions.rds` is Uptake, Custom uptake, Recommended HDX Data Table, HDExaminer or HDX Workbench. A workbook can contribute several tables. Multiple proteins, time points or repeated measurements in one worksheet still count as one table.
+We count each content entry once if its manual classification in `file_descriptions.rds` is Uptake, Custom uptake, Recommended HDX Data Table, HDExaminer or HDX Workbench. A workbook can contribute several tables. Multiple proteins, time points or repeated measurements on one sheet still count as one table.
 
 Inclusion reflects the content review. Some tables have no reconstructed sequence or coverage map. Select a filename to open the original file in the PRIDE archive.
 
 ## HDX Data Summary index
 
-Each RDS experiment or condition has its own page and CSV export. The catalogue lists the source file and worksheet separately. A dash in the Sheet column indicates a CSV file. Summary counts refer to these individual records.
+Each RDS experiment or condition has its own page and CSV export. The catalogue lists the source file and sheet separately. A dash in the Sheet column means no sheet name was recorded. Summary counts refer to these individual records.
 
 Each page preserves the original row order, labels, HDX categories and values for one condition. When a workbook cell spans multiple conditions, the extraction repeats its value at each applicable position. Cell addresses refer to those positions in the RDS.
 
@@ -181,10 +183,18 @@ The sequence viewer marks X as unresolved. The resolved percentage counts non-X 
 
 ### Peptide coverage
 
-For each reconstruction, the coverage map and Hamuro heatmap share the same source file, worksheet, protein group and distinct peptide records. HaDeX2 places overlapping peptides on separate rows. Maximum overlap counts how many distinct peptides cover the same residue at the most densely covered position. Selecting a bar sets the heatmap to the region containing the peptide start.
+For each reconstruction, the coverage map and Hamuro heatmap share the same source file, sheet (where applicable), protein group and distinct peptide records. HaDeX2 places overlapping peptides on separate rows. Sequence coverage is the percentage of positions spanned by at least one peptide. Average peptide redundancy is the sum of distinct peptide lengths divided by the full reconstructed sequence length. Both calculations include leading and internal gaps, which contribute zero. Maximum overlap counts how many distinct peptides cover the same residue at the most densely covered position. Selecting a bar sets the heatmap to the region containing the peptide start.
 
 ### Hamuro retention rates
 
 On reconstructed sequence pages, each heatmap row represents a distinct peptide defined by its sequence and start and end positions. The browser calculates retention rates for the selected reconstruction using the three lookup tables from [splitteR](https://github.com/hadexversum/splitteR). It follows `get_peptide_hrates()` for the second, internal and last residues. The first residue and prolines have no rate. Peptides with nonstandard residues remain unscored. These estimates depend on position within a peptide, so overlapping peptides can show different rates at the same protein position. They describe predicted retention rather than measured deuterium uptake.
+
+## Developers
+
+Developed with love by [biogenies](https://biogenies.info):
+
+ - Michał Burdukiewicz
+ - Weronika Puchała
+
 
 Gray cells indicate the first residue, proline, or a peptide containing a nonstandard residue. Blank cells lie outside the peptide. The CSV includes all peptide positions, with missing rates left empty.

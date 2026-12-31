@@ -1,5 +1,5 @@
 ---
-title: "File analysis"
+title: "File format classification"
 ---
 
 <div id="project-context" class="project-context"></div>
@@ -17,11 +17,11 @@ title: "File analysis"
 
 ```{r}
 source("R/project_filter.R")
-project_filter(tables_only = FALSE)
+project_filter(tables_only = FALSE, catalog = "files")
 ```
 
 <input type="search" id="filename-query" aria-label="Search filenames" placeholder="Search filenames">
-<select id="classification-filter" aria-label="File classification"><option value="">All extension classifications</option></select>
+<select id="classification-filter" aria-label="File classification"><option value="">All file categories</option></select>
 <select id="extension-filter" aria-label="Extension"><option value="">All extensions</option></select>
 <button id="reset-filters" type="button">Reset filters</button>
 </div>
@@ -37,5 +37,5 @@ hadexdb_table(file_columns, "files", options = list(
 
 
 ::: {.caption-note}
-Manual classification applies to the whole file when recorded. For workbooks, see worksheet analysis for individual classifications. To find compressed raw data, select Vendor-Specific Raw Instrument Data and filter by archive extension, such as zip or rar. Select a count to see the HDX Data Summaries in that file. Matches use exact filenames or a unique match ignoring whitespace. Open the PRIDE project to access deposited files.
+Each row represents one deposited file. The file extension determines its format category. For workbooks reviewed by sheet, select **View content entries** to see each classification. To find compressed raw data, select Vendor-Specific Raw Instrument Data and an archive extension such as zip or rar. Select a summary count to explore that file's HDX Data Summaries.
 :::

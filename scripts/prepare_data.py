@@ -171,6 +171,8 @@ def prepare(input_dir, output_dir, curated_path):
         project.update(report_count=len(tables), file_count=len(files[pid]),
                        data_table_count=sum("data_table_type" in item for f in files[pid]
                                             for item in (f["worksheets"] or [f])),
+                       content_entry_count=sum(item["content_reviewed"] for f in files[pid]
+                                               for item in (f["worksheets"] or [f])),
                        worksheet_count=sum(len(f["worksheets"]) for f in files[pid]),
                        table1_entry_count=len(entries), table1_file_count=len(linked),
                        table1_sheet_count=len({(r["file"], r["sheet"]) for r in tables}),
@@ -185,7 +187,8 @@ def prepare(input_dir, output_dir, curated_path):
                   experiments=sum(len(r["headings"]) for group in reports.values() for r in group),
                   table1_files=sum(p["table1_file_count"] for p in projects.values()),
                   table1_sheets=sum(p["table1_sheet_count"] for p in projects.values()))
-    counts.update(data_tables=sum(p["data_table_count"] for p in projects.values()),
+    counts.update(content_entries=sum(p["content_entry_count"] for p in projects.values()),
+                  data_tables=sum(p["data_table_count"] for p in projects.values()),
                   projects_with_data_tables=sum(p["data_table_count"] > 0 for p in projects.values()),
                   proteins=len({r["accession"] for r in proteins.values() if r["accession"]}),
                   sequences=len(proteins), blast_hits=sum(len(r["blast"]) for r in proteins.values()))

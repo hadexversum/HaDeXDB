@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
-const projects = require('../docs/data/projects.json');
+const root = process.argv.includes('--source') ? '../' : '../docs/';
+const projects = require(root+'data/projects.json');
 const nodes = {};
 const node = id=>nodes[id]??={value:'',dataset:{},replaceChildren(){},querySelector(){return {};},querySelectorAll(){return [];}};
 global.window={};
@@ -7,9 +8,9 @@ global.document={getElementById:id=>['project-overview','lab-directory','record-
   querySelectorAll:()=>[],addEventListener(){}};
 global.location={href:'https://example.test/data-tables.html',search:''};
 global.history={replaceState(){}};
-global.fetch=async path=>({ok:true,json:()=>require('../docs/'+path)});
-require('../docs/assets/proteins.js');
-require('../docs/assets/app.js');
+global.fetch=async path=>({ok:true,json:()=>require(root+path)});
+require(root+'assets/proteins.js');
+require(root+'assets/app.js');
 let rows;
 const api={clear(){rows=[];},rows:{add(batch){rows=batch;}},draw(){},
   columns:()=>({visible(){}}),table:()=>({container:()=>node('table')})};
@@ -18,7 +19,7 @@ async function test(){
   const {initTable,renderCell}=window.HDX;
   await initTable('data-tables',api,{});
   const all=rows;
-  assert.equal(all.length,require('../docs/data/manifest.json').counts.data_tables);
+  assert.equal(all.length,require(root+'data/manifest.json').counts.data_tables);
   for(const row of all){
     const link=renderCell('data-tables','name',row.name,'display',row);
     assert.ok(link.includes('https://ftp.pride.ebi.ac.uk/')&&link.includes('/'+row.pride_id+'/'+encodeURIComponent(row.name)),link);
@@ -43,6 +44,23 @@ async function test(){
   node('manual-options').querySelectorAll=()=>[{value:'HDX Workbench'}];
   node('manual-options').onchange();
   assert.ok(rows.length && rows.every(r=>r.manual_classification==='HDX Workbench'));
-  console.log('Checked catalog links, project counts, worksheet search and classification filter.');
+  node('manual-options').querySelectorAll=()=>[];
+  await initTable('worksheets',api,{});
+  const entries = rows;
+  const counts = require(root+'data/manifest.json').counts;
+  assert.equal(entries.length,counts.content_entries);
+  assert.equal(entries.filter(r=>r.sheet).length,counts.worksheets);
+  assert.ok(entries.every(r=>r.manual_classification!=='unreviewed'));
+  assert.ok(entries.some(r=>!r.sheet && r.name.endsWith('.csv')));
+  for (const [pid,p] of Object.entries(projects)) {
+    const n=p.content_entry_count;
+    const link=renderCell('projects','content_entry_count',n,'display',{pride_id:pid});
+    assert.ok(n ? link.includes('worksheets.html?project='+pid) : link==='0');
+    node('project-filter').value=pid;
+    node('project-filter').onchange();
+    assert.equal(rows.length,n,pid);
+    assert.ok(rows.every(r=>r.pride_id===pid));
+  }
+  console.log('Verified '+entries.length+' content entries and '+all.length+' HDX Data Tables across all projects.');
 }
 test();

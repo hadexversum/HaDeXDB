@@ -37,7 +37,7 @@ invisible(lapply(c(TRUE, FALSE), function(show_lab) {
   }
   stopifnot(identical(names(widget$x$data), unname(project_columns[fields])),
             setequal(typed_fields("date"), c("p_date", "s_date")),
-            setequal(typed_fields("num"), c("file_count", "worksheet_count", "reconstructed_count", "full_match_protein_count", "report_count", "data_table_count")))
+            setequal(typed_fields("num"), c("file_count", "content_entry_count", "reconstructed_count", "full_match_protein_count", "report_count", "data_table_count")))
 }))
 message("Both project registries use the correct date and count columns.")
 

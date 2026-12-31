@@ -192,6 +192,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#peptide-coverage" id="toc-peptide-coverage" class="nav-link" data-scroll-target="#peptide-coverage">Peptide coverage</a></li>
   <li><a href="#hamuro-retention-rates" id="toc-hamuro-retention-rates" class="nav-link" data-scroll-target="#hamuro-retention-rates">Hamuro retention rates</a></li>
   </ul></li>
+  <li><a href="#developers" id="toc-developers" class="nav-link" data-scroll-target="#developers">Developers</a></li>
   </ul>
 </nav>
 </nav>
@@ -235,7 +236,7 @@ ul.task-list li input[type="checkbox"] {
 <span>22,481</span><span>Deposited files</span>
 </div>
 <div class="stat-card">
-<span>1,167</span><span>HDX Data Tables</span>
+<span>1,460</span><span>HDX Data Tables</span>
 </div>
 <div class="stat-card">
 <span>471</span><span>HDX Data Summaries</span>
@@ -252,7 +253,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="projects-and-laboratories" class="level3">
 <h3 class="anchored" data-anchor-id="projects-and-laboratories">Projects and laboratories</h3>
-<p>The <a href="./index.html">project registry</a> covers 130 <a href="./laboratories.html">laboratories</a> in 20 countries, based on their affiliations. The file inventory includes 1,579 annotated worksheets.</p>
+<p>The <a href="./index.html">project registry</a> covers 130 <a href="./laboratories.html">laboratories</a> in 20 countries, based on their affiliations. The <a href="./worksheets.html">file content catalog</a> lists <strong>3,146 content entries</strong>. These include 1,579 reviewed sheets and 1,567 whole-file reviews.</p>
 <p><strong>Projects by PRIDE release year</strong></p>
 <div class="cell">
 <div class="cell-output-display">
@@ -358,11 +359,11 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="./data-tables.html">HDX Data Tables</a></td>
-<td style="text-align: right;">160</td>
+<td style="text-align: right;">182</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Both</td>
-<td style="text-align: right;">71</td>
+<td style="text-align: right;">74</td>
 </tr>
 </tbody>
 </table>
@@ -374,44 +375,44 @@ ul.task-list li input[type="checkbox"] {
 <div class="cell-output-display">
 <div class="format-chart">
   <div>
-    <span>Uptake</span>
+    <span>Custom uptake</span>
     <div>
       <i style="width:100.0000%"></i>
     </div>
-    <strong>540</strong>
+    <strong>552</strong>
   </div>
   <div>
     <span>HDExaminer</span>
     <div>
-      <i style="width:90.9259%"></i>
+      <i style="width:89.6739%"></i>
     </div>
-    <strong>491</strong>
+    <strong>495</strong>
   </div>
   <div>
-    <span>Custom uptake</span>
+    <span>Uptake</span>
     <div>
-      <i style="width:17.5926%"></i>
+      <i style="width:67.3913%"></i>
     </div>
-    <strong>95</strong>
+    <strong>372</strong>
   </div>
   <div>
     <span>HDX Workbench</span>
     <div>
-      <i style="width:5.7407%"></i>
+      <i style="width:5.6159%"></i>
     </div>
     <strong>31</strong>
   </div>
   <div>
     <span>Recommended HDX Data Table</span>
     <div>
-      <i style="width:1.8519%"></i>
+      <i style="width:1.8116%"></i>
     </div>
     <strong>10</strong>
   </div>
 </div>
 </div>
 </div>
-<p>Each candidate worksheet or standalone file counts once.</p>
+<p>Each qualifying content entry counts once.</p>
 </div>
 </div>
 </section>
@@ -595,14 +596,15 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="search-behavior" class="level2">
 <h2 class="anchored" data-anchor-id="search-behavior">Search behavior</h2>
-<p>Worksheet analysis lists named worksheets from the manual inventory. Unknown means reviewed but unidentified. Unreviewed workbooks have no known sheet count. File-level reviews remain in file analysis. Extracted HDX Data Summaries are counted independently.</p>
-<p>The main search covers project accessions, titles, PI and laboratory annotations, original parameter labels, standardized labels, candidate headings, filenames, worksheet names, and extracted values. Multiple text terms must occur in the searchable content of an entry together with its project metadata.</p>
+<p><a href="./worksheets.html">File content curation</a> lists one <strong>content entry</strong> per reviewed sheet or whole-file review. A workbook with three reviewed sheets contributes three entries and one file. A reviewed CSV contributes one entry and one file. Unreviewed files appear only in <a href="./files.html">File format classification</a>. A count of zero means no content reviews are recorded.</p>
+<p><strong>Unknown</strong> means the reviewer could not identify the content. Classifications marked <strong>(tentative)</strong> are provisional. HDX Data Summaries are counted independently.</p>
+<p><a href="./search.html">Search HDX Data Summaries</a> covers project accessions, titles, PI and laboratory annotations, original parameter labels, standardized labels, candidate headings, filenames, sheet names, and extracted values. Multiple text terms must occur in the searchable content of an entry together with its project metadata.</p>
 <p>Parameter-specific conditions use the supplied broad parameter classes and are combined with AND at project level. Each condition can be supported by a different entry. A project may therefore satisfy conditions reported for different experiments.</p>
 <p><strong>Contains</strong> and <strong>Equals</strong> match extracted value text without case sensitivity. <strong>Has reported value</strong> excludes placeholder tokens. <strong>Parameter extracted</strong> checks for an extraction entry even if its value is a placeholder. Numerical comparisons and unit conversion are not applied.</p>
 </section>
 <section id="source-provenance-and-access" class="level2">
 <h2 class="anchored" data-anchor-id="source-provenance-and-access">Source provenance and access</h2>
-<p>Each HDX Data Summary identifies the source filename, worksheet or CSV and original cell positions recorded in the RDS. Select the filename to download the source file from the PRIDE FTP archive. Inventory filenames can differ in spaces and underscores. Cell addresses use A1 notation.</p>
+<p>Each HDX Data Summary identifies the source file, sheet name when available, and original cell positions. Select the filename to download the source file from the PRIDE FTP archive. Inventory filenames can differ in spaces and underscores. Cell addresses use A1 notation.</p>
 </section>
 <section id="website-architecture" class="level2">
 <h2 class="anchored" data-anchor-id="website-architecture">Website architecture</h2>
@@ -610,13 +612,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="hdx-data-tables" class="level2">
 <h2 class="anchored" data-anchor-id="hdx-data-tables">HDX Data Tables</h2>
-<p>The <a href="./data-tables.html">HDX Data Tables catalog</a> lists 1,167 putative sources of peptide-level HDX-MS measurements across 160 projects. HDX Data Summaries describe experimental conditions and reporting parameters.</p>
-<p>We count each reviewed worksheet or standalone file once if its manual classification in <code>file_descriptions.rds</code> is Uptake, Custom uptake, Recommended HDX Data Table, HDExaminer or HDX Workbench. A workbook can contribute several tables. Multiple proteins, time points or repeated measurements in one worksheet still count as one table.</p>
+<p>The <a href="./data-tables.html">HDX Data Tables catalog</a> lists 1,460 putative sources of peptide-level HDX-MS measurements across 182 projects. HDX Data Summaries describe experimental conditions and reporting parameters.</p>
+<p>We count each content entry once if its manual classification in <code>file_descriptions.rds</code> is Uptake, Custom uptake, Recommended HDX Data Table, HDExaminer or HDX Workbench. A workbook can contribute several tables. Multiple proteins, time points or repeated measurements on one sheet still count as one table.</p>
 <p>Inclusion reflects the content review. Some tables have no reconstructed sequence or coverage map. Select a filename to open the original file in the PRIDE archive.</p>
 </section>
 <section id="hdx-data-summary-index" class="level2">
 <h2 class="anchored" data-anchor-id="hdx-data-summary-index">HDX Data Summary index</h2>
-<p>Each RDS experiment or condition has its own page and CSV export. The catalogue lists the source file and worksheet separately. A dash in the Sheet column indicates a CSV file. Summary counts refer to these individual records.</p>
+<p>Each RDS experiment or condition has its own page and CSV export. The catalogue lists the source file and sheet separately. A dash in the Sheet column means no sheet name was recorded. Summary counts refer to these individual records.</p>
 <p>Each page preserves the original row order, labels, HDX categories and values for one condition. When a workbook cell spans multiple conditions, the extraction repeats its value at each applicable position. Cell addresses refer to those positions in the RDS.</p>
 </section>
 <section id="protein-sequences" class="level2">
@@ -669,15 +671,23 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="peptide-coverage" class="level3">
 <h3 class="anchored" data-anchor-id="peptide-coverage">Peptide coverage</h3>
-<p>For each reconstruction, the coverage map and Hamuro heatmap share the same source file, worksheet, protein group and distinct peptide records. HaDeX2 places overlapping peptides on separate rows. Maximum overlap counts how many distinct peptides cover the same residue at the most densely covered position. Selecting a bar sets the heatmap to the region containing the peptide start.</p>
+<p>For each reconstruction, the coverage map and Hamuro heatmap share the same source file, sheet (where applicable), protein group and distinct peptide records. HaDeX2 places overlapping peptides on separate rows. Sequence coverage is the percentage of positions spanned by at least one peptide. Average peptide redundancy is the sum of distinct peptide lengths divided by the full reconstructed sequence length. Both calculations include leading and internal gaps, which contribute zero. Maximum overlap counts how many distinct peptides cover the same residue at the most densely covered position. Selecting a bar sets the heatmap to the region containing the peptide start.</p>
 </section>
 <section id="hamuro-retention-rates" class="level3">
 <h3 class="anchored" data-anchor-id="hamuro-retention-rates">Hamuro retention rates</h3>
 <p>On reconstructed sequence pages, each heatmap row represents a distinct peptide defined by its sequence and start and end positions. The browser calculates retention rates for the selected reconstruction using the three lookup tables from <a href="https://github.com/hadexversum/splitteR">splitteR</a>. It follows <code>get_peptide_hrates()</code> for the second, internal and last residues. The first residue and prolines have no rate. Peptides with nonstandard residues remain unscored. These estimates depend on position within a peptide, so overlapping peptides can show different rates at the same protein position. They describe predicted retention rather than measured deuterium uptake.</p>
+</section>
+</section>
+<section id="developers" class="level2">
+<h2 class="anchored" data-anchor-id="developers">Developers</h2>
+<p>Developed with love by <a href="https://biogenies.info">biogenies</a>:</p>
+<ul>
+<li>Michał Burdukiewicz</li>
+<li>Weronika Puchała</li>
+</ul>
 <p>Gray cells indicate the first residue, proline, or a peptide containing a nonstandard residue. Blank cells lie outside the peptide. The CSV includes all peptide positions, with missing rates left empty.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

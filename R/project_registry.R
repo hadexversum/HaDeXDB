@@ -6,7 +6,7 @@ project_registry <- function(show_lab = TRUE) {
   columns <- project_columns
   if (!show_lab) columns <- columns[names(columns) != "lab_head"]
   projects <- jsonlite::read_json("data/projects.json")
-  counts <- c("file_count", "worksheet_count", "reconstructed_count", "full_match_protein_count", "report_count", "data_table_count")
+  counts <- c("file_count", "content_entry_count", "reconstructed_count", "full_match_protein_count", "report_count", "data_table_count")
   dates <- c("s_date", "p_date")
   ranges <- c(
     setNames(lapply(counts, function(key) {

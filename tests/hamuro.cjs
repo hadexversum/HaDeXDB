@@ -68,6 +68,14 @@ async function test(){
       for(let pos=p.Start;pos<=p.End;pos++) depth[pos-1]++;
       assert.ok(map.innerHTML.includes(p.Sequence+' ('+p.Start+'-'+p.End+')'));
     });
+    const totalLength = sequences.reduce((sum, sequence) => sum + sequence.length, 0);
+    const covered = depth.length - depth.filter(n => n === 0).length;
+    assert.equal(get('coverage-percent').textContent, (100 * covered / r.sequence.length).toFixed(2) + '%', id);
+    if (id === 'PXD047538_r02_reconstructed') {
+      assert.equal(get('coverage-percent').textContent, '93.01%');
+      assert.equal(get('coverage-redundancy').textContent, '2.55');
+    }
+    assert.equal(get('coverage-redundancy').textContent, (totalLength / r.sequence.length).toFixed(2), id);
     const overlap=Math.max(...depth);
     assert.ok(get('coverage-overlap').textContent.includes(overlap===1?'None':overlap+' peptides at position'));
     let inspecting;

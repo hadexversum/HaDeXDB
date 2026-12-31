@@ -449,11 +449,11 @@ footer {
 #projects-table .lab-pair {display:block;text-underline-offset:.15em}
 #projects-table .lab-pair strong {text-decoration:underline}
 #projects-table .lab-pair:is(:hover, :focus-visible) .lab-content {color:inherit}
-#projects-table td:is(.field-file_count, .field-worksheet_count, .field-reconstructed_count, .field-full_match_protein_count, .field-report_count, .field-data_table_count) {
+#projects-table td:is(.field-file_count, .field-content_entry_count, .field-reconstructed_count, .field-full_match_protein_count, .field-report_count, .field-data_table_count) {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-#projects-table td:is(.field-file_count, .field-worksheet_count, .field-reconstructed_count, .field-full_match_protein_count, .field-report_count, .field-data_table_count) a {
+#projects-table td:is(.field-file_count, .field-content_entry_count, .field-reconstructed_count, .field-full_match_protein_count, .field-report_count, .field-data_table_count) a {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: .15em;
@@ -473,15 +473,15 @@ footer {
 }
 
 /* Keep the whole project count clickable, including gaps between wrapped lines. */
-#projects-table td:is(.field-worksheet_count, .field-reconstructed_count, .field-full_match_protein_count, .field-report_count, .field-data_table_count) {
+#projects-table td:is(.field-content_entry_count, .field-reconstructed_count, .field-full_match_protein_count, .field-report_count, .field-data_table_count) {
   position: relative;
 }
 
-#projects-table td:is(.field-worksheet_count, .field-reconstructed_count, .field-full_match_protein_count, .field-report_count, .field-data_table_count) > a {
+#projects-table td:is(.field-content_entry_count, .field-reconstructed_count, .field-full_match_protein_count, .field-report_count, .field-data_table_count) > a {
   display: block;
 }
 
-#projects-table td:is(.field-worksheet_count, .field-reconstructed_count, .field-full_match_protein_count, .field-report_count, .field-data_table_count) > a::after {
+#projects-table td:is(.field-content_entry_count, .field-reconstructed_count, .field-full_match_protein_count, .field-report_count, .field-data_table_count) > a::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -743,7 +743,7 @@ footer {
 }
 #project-overview header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.4rem; }
 #project-overview h2 { font-size:1.15rem; border:0; margin:0; padding:0; }
-#project-overview p, #worksheet-coverage { font-size:.9rem; margin:.6rem 0; }
+#project-overview p, #content-coverage { font-size:.9rem; margin:.6rem 0; }
 #project-overview table { width:100%; font-size:.85rem; }
 #project-overview :is(th,td) { text-align:left; padding:.45rem; border-bottom:1px solid var(--hadex-border); }
 #project-overview th { background:#f3f2f7; }
