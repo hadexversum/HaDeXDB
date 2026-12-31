@@ -150,11 +150,23 @@ ul.task-list li input[type="checkbox"] {
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link active" href="./search.html" aria-current="page"> <i class="bi bi-search" role="img">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-search" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-search" role="img">
 </i> 
-<span class="menu-text">Search</span></a>
+ <span class="menu-text">Search</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-search">    
+        <li>
+    <a class="dropdown-item" href="./search.html">
+ <span class="dropdown-text">Search HDX Data Summaries</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./peptide-search.html">
+ <span class="dropdown-text">Search peptide sequences</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
